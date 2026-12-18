@@ -5,18 +5,20 @@
 
 ## 为什么留这份备份
 
-- **不装技能也能读**：在 GitHub 上点开任意一本的入口正文，就能看到它「什么时候用、什么时候别用、输出格式、验收清单」——不用 clone、不用装宿主。
-- **入口正文就是路由表**：每本技能的第一屏决定了「这句话该不该落到这本技能上」。这是最该被公开评审的部分。
+- **不装技能也能读**：在 GitHub 上点开唯一入口或任意一个内部模块的正文，就能看到它「什么时候用、怎么路由、输出格式、验收清单」——不用 clone、不用装宿主。
+- **入口正文就是路由表**：第一屏决定了「这句话该不该落到这个模块上」。这是最该被公开评审的部分。
 - **审阅成本低**：改技能时只需先改 `skills/`，再跑一次同步命令，diff 就是入口正文的变化。
 
 ## 这里有什么
 
+2026-12-18 起仓库对外只有一个入口技能 `skill-ecommercial`，内部 19 个模块收在 `references/` 下。备份同步覆盖 **20 份**入口正文：
+
 | 文件 | 内容 | 与权威版的关系 |
 |---|---|---|
-| `<技能名>/SKILL.md` | 该技能的入口正文（frontmatter + 正文） | 逐字节同源，唯一差别是**相对链接改写成指向 `../../skills/<技能名>/…`** |
+| `skill-ecommercial/SKILL.md` | 唯一入口正文（frontmatter + 总纲 + 19 模块路由表） | 逐字节同源，唯一差别是**相对链接改写成指向 `../../../skills/skill-ecommercial/…`** |
+| `skill-ecommercial/references/<模块名>/GUIDE.md` | 19 个内部模块的正文（无 frontmatter） | 逐字节同源，相对链接改写成指向 `../../../../../skills/skill-ecommercial/…` |
 
-**不含** `chapters/`、`glossary.md`、`patterns.md`、`cheatsheet.md`、`scripts/` —— 这些是随读随载的分册，
-按需去 [`../../skills/`](../../skills/) 取，备份里不做重复。
+**不含** `chapters/`、`glossary.md`、`patterns.md`、`cheatsheet.md`、`scripts/` —— 这些是随读随载的分册，按需去 [`../../skills/skill-ecommercial/`](../../skills/skill-ecommercial/) 取，备份里不做重复。
 
 ## 同步命令
 
@@ -32,10 +34,11 @@ python scripts\verify_docs_backup.py
 
 ## 链接改写规则
 
-| 原文 | 备份里 |
+| 原文（入口里） | 备份里 |
 |---|---|
-| `](chapters/ch02-核心公式手册.md)` | `](../../../skills/<技能名>/chapters/ch02-核心公式手册.md)` |
-| `](glossary.md)` | `](../../../skills/<技能名>/glossary.md)` |
+| `](chapters/ch02-核心公式手册.md)` | `](../../../skills/skill-ecommercial/chapters/ch02-核心公式手册.md)` |
+| `](references/store-diagnosis/GUIDE.md)` | `](../../../skills/skill-ecommercial/references/store-diagnosis/GUIDE.md)` |
 
-备份文件在 `docs/技能备份/<技能名>/`，仓库根在**三级**之上，所以前缀是 `../../../skills/`。
+入口 `SKILL.md` 在 `docs/技能备份/skill-ecommercial/`，仓库根在**三级**之上，所以前缀是 `../../../skills/skill-ecommercial/`。
+模块 `GUIDE.md` 在 `docs/技能备份/skill-ecommercial/references/<模块名>/`，又深两级，前缀是 `../../../../../skills/skill-ecommercial/`。
 `http(s)://` 开头的外链、锚点链接、绝对路径一律保持原样。

@@ -1,13 +1,13 @@
 # skill-ecommercial
 
-> 淘宝 / 天猫电商运营 Agent Skills —— 把一套 2013 页的运营知识库，编译成 agent 能直接执行的 20 本技能手册。
+> 淘宝 / 天猫电商运营 Agent Skills —— 把一套 2013 页的运营知识库，编译成 agent 能直接执行的唯一技能入口 `skill-ecommercial`（内部 19 个按需路由的模块）。
 
-[![skills](https://img.shields.io/badge/skills-20-blue)](skills/)
+[![skills](https://img.shields.io/badge/skills-1-blue)](skills/)
 [![layer](https://img.shields.io/badge/layer-L0%E2%86%92L3-green)](docs/ROADMAP.md)
 [![chapters](https://img.shields.io/badge/chapters-97-lightgrey)](skills/)
 [![source](https://img.shields.io/badge/source-taobao--operation-orange)](docs/SOURCE-NOTES.md)
 [![ci](https://github.com/kizemo/skill-ecommercial/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/kizemo/skill-ecommercial/actions/workflows/validate-skills.yml)
-[![audit](https://img.shields.io/badge/skill--forge%20audit-passed-brightgreen)](docs/skill-forge/audit-report.md)
+[![audit](https://img.shields.io/badge/skill--forge%20audit-passed-brightgreen)](docs/skill-forge/audit-report-2026-12-18-entry-merge.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 **[快速开始](#快速开始)** · **[安装](#安装)** · **[怎么用](#怎么用)** · **[技能清单](#技能清单)** · **[安装指南](docs/安装指南.md)** · **[使用说明书](docs/使用说明书.md)**
@@ -81,8 +81,8 @@
 
 大模型最怕的是模糊指令。这套技能的结构就是为模型设计的：
 
-- **`description` 就是索引** —— 每本都带一串触发关键词（"费比异常""投产去伪""禁用词"），宿主靠它自动匹配
-- **`SKILL.md` 控制在 4000 tokens 以内** —— 最重要的内容前置，细节进 `chapters/` 按需加载，不占常驻预算
+- **`description` 就是索引** —— 唯一入口带齐 19 个模块的触发关键词（"费比异常""投产去伪""禁用词"），宿主只需匹配一次即可进入路由
+- **入口 `SKILL.md` 控制在 4000 tokens 以内** —— 正文 3729 tokens（仓库口径），只放路由表与核心公式；模块细节进 `references/<模块>/GUIDE.md` 与 `chapters/` 按需加载，不占常驻预算
 - **`cheatsheet.md` 是决策辅助不是术语表** —— 给阈值表、决策树、判据、陷阱；查名词去 `glossary.md` 就行
 - **每本都有 `patterns.md`** —— 写明「何时用 / 怎么做 / 代价与风险」，让 agent 知道边界在哪
 
@@ -97,12 +97,12 @@
 
 ### 对数据侧：有两本是真能跑的
 
-20 本里有两本不一样 —— [`daily-store-patrol`](skills/daily-store-patrol/) **直连 PostgreSQL**，把 ERP 每日订单/成本/推广费用 与 店铺侧流量/客户资产/万相台推广 接成一条每日巡店流水线，附可运行脚本；[`domain-growth-ops`](skills/domain-growth-ops/) 把智篆商业·老草老师的全域增长方法论（含**推广红绿灯**）编译成决策层手册，并附**推广红绿灯报表生成脚本**（商品/系列级走 Excel 通道、店铺/计划级走 PG 通道，输出 Markdown + CSV + Excel 活公式）。
+19 个内部模块里有两个不一样 —— [`daily-store-patrol`](skills/skill-ecommercial/references/daily-store-patrol/GUIDE.md) **直连 PostgreSQL**，把 ERP 每日订单/成本/推广费用 与 店铺侧流量/客户资产/万相台推广 接成一条每日巡店流水线，附可运行脚本；[`domain-growth-ops`](skills/skill-ecommercial/references/domain-growth-ops/GUIDE.md) 把智篆商业·老草老师的全域增长方法论（含**推广红绿灯**）编译成决策层手册，并附**推广红绿灯报表生成脚本**（商品/系列级走 Excel 通道、店铺/计划级走 PG 通道，输出 Markdown + CSV + Excel 活公式）。
 
 `domain-growth-ops` 的报表脚本已用真实模板（智篆老草《推广红绿灯》V3）与本机 PG 实测跑通，11 项指标口径逐格反推吻合、大盘与明细合计差额逐列对得上：
 
 ```
-$ python skills/domain-growth-ops/scripts/red_green_report.py --self-test
+$ python skills/skill-ecommercial/references/domain-growth-ops/scripts/red_green_report.py --self-test
 ✅ 自检通过：口径、红绿灯边界、双轨取严、大盘识别、坏数据鲁棒性共 45 项断言全部成立
 ```
 
@@ -125,8 +125,8 @@ $ python skills/domain-growth-ops/scripts/red_green_report.py --self-test
 
 ## 核心特性
 
-- ✅ **20 本技能，四层架构** —— L0 总纲 → L1 体系层（8）→ L2 域层（9）→ L3 工具层（2），依赖方向单向，不循环
-- ✅ **统一目录结构** —— 每本都是 `SKILL.md` + `chapters/` + `glossary.md` + `patterns.md` + `cheatsheet.md`，机器可校验
+- ✅ **唯一入口，内部 19 个模块四层分工** —— 对外只注册 1 个技能 `skill-ecommercial`；入口路由到 L1 体系层（8）/ L2 域层（9）/ L3 工具层（2），依赖方向单向，不循环
+- ✅ **统一目录结构** —— 入口 `SKILL.md` + 19 个 `references/<模块>/GUIDE.md`（模块内仍是 `chapters/` + `glossary.md` + `patterns.md` + `cheatsheet.md`），机器可校验，禁止嵌套 `SKILL.md`
 - ✅ **可运行脚本** —— 巡店脚本对 7 店实测跑通，口令走环境变量，不入库
 - ✅ **自动质量门禁** —— 结构 / frontmatter / token 预算 / 占位符 / 交叉引用 / 决策性内容，10 项检查，CI 每次提交跑
 - ✅ **入口技能接受过 skill-forge 审计** —— 三裁判结论、两套 token 口径、完整 diff、**逐条归因**（工具建议 × 仓库规范各取哪一条）、**坏数据对照**，全部公开可复核
@@ -137,6 +137,23 @@ $ python skills/domain-growth-ops/scripts/red_green_report.py --self-test
 ---
 
 ## 最近更新
+
+### 2026-12-18 · 单一入口重构：20 个独立技能收成 1 个入口 + 19 个内部模块
+
+对外只暴露一个技能 **`skill-ecommercial`**。原 19 个独立技能全部降为内部模块，搬到 `skills/skill-ecommercial/references/<模块名>/GUIDE.md`，由入口 SKILL.md 的路由表按需分发；模块目录内仍保留 `chapters/`、三件套与脚本。
+
+| 指标 | 重构前（20 个独立技能） | 重构后（1 个入口） |
+|---|---|---|
+| 宿主技能槽位 | 20 个 | **1 个**（`skill-ecommercial`） |
+| 会话级 index 成本 | 4723 tok | **221 tok**（−95.3%） |
+| 入口正文体量 | —（20 本各自为政） | **3729 tok**（仓库口径 ≤4000） |
+| 模块入口在磁盘的位置 | `skills/<模块>/SKILL.md` | `skills/skill-ecommercial/references/<模块>/GUIDE.md` |
+| 门禁 | 20 个 skill / 0 error / 0 warn | **1 个入口 + 19 个内部模块 / 0 error / 0 warn** |
+
+- 入口 `description` 用 `Use when` 起头、228 字符覆盖 19 个模块的触发词，路由表逐条指向 `references/<模块>/GUIDE.md`。
+- **没有增删任何阈值数字**；19 个模块的正文、章节、三件套仅做两件事：`SKILL.md` → `GUIDE.md` 改名、头部压缩为一行指回入口。
+- 宿主重装：`python scripts/install_skills.py --host claude --force`（MiniMax 把 `claude` 换成 `minimax`）会自动把旧的 19 个独立技能目录与旧入口**移到备份目录** `skills-legacy-backup-<时间戳>`（可恢复），不会直接删除。
+- 审计留痕（三裁判、两套 token 口径、坏数据对照 2/15 实测）见 [`docs/skill-forge/audit-report-2026-12-18-entry-merge.md`](docs/skill-forge/audit-report-2026-12-18-entry-merge.md)。
 
 ### 2026-10-26 · L0 入口按 skill-forge 审计重写 + 文档备份上线
 
@@ -224,7 +241,7 @@ npx skills add https://github.com/kizemo/skill-ecommercial -g -a '*' -s '*' -y -
 帮我巡一下店，看看费比和投产有没有问题
 ```
 
-宿主会自动匹配到 `daily-store-patrol`（或先走 `skill-ecommercial` 路由）。
+宿主会自动匹配到唯一入口 `skill-ecommercial`，再由入口路由到内部模块 `daily-store-patrol`。
 
 > 不想用 npx？见 [安装](#安装) 里的其它三种方式。
 
@@ -243,7 +260,7 @@ npx skills add https://github.com/kizemo/skill-ecommercial -g -a '*' -s '*' -y -
 |---|---|
 | `-g` | 装到全局（个人级），不加则装到当前项目 |
 | `-a '*'` | 装给所有已支持的 agent |
-| `-s '*'` | 装全部 20 本 |
+| `-s '*'` | 装唯一入口 `skill-ecommercial`（19 个内部模块随入口目录一并复制） |
 | `--copy` | 复制而非符号链接（Windows 非管理员必加） |
 | `-y` | 跳过交互确认 |
 
@@ -258,7 +275,7 @@ python scripts/install_skills.py --host claude  # Claude Code / cc-haha
 python scripts/install_skills.py --host minimax # MiniMax Code
 ```
 
-常用参数：`--only daily-store-patrol,store-diagnosis`（只装指定几本）、`--dry-run`（只看不装）、`--force`（仓库更新后覆盖）、`--mode symlink`（省磁盘，Windows 需管理员）。
+常用参数：`--only skill-ecommercial`（只接受唯一入口名）、`--dry-run`（只看不装）、`--force`（仓库更新后覆盖，并把宿主旧 19 个独立技能移到备份目录）、`--mode symlink`（省磁盘，Windows 需管理员）。
 
 脚本会自动识别本机多个配置根里**哪个才是真身**（符号链接 / 空壳目录都会被排除），只复制目录，不改宿主配置、不写任何口令。
 
@@ -271,7 +288,7 @@ python scripts/install_skills.py --host minimax # MiniMax Code
 
 > ⚠️ **必须用 Git 方式 add**。用 `marketplace.json` 的直链 URL 时，相对路径不解析，会装空。
 
-装完技能带命名空间：`/skill-ecommercial:store-diagnosis`。
+装完唯一入口带命名空间显示为 `skill-ecommercial:skill-ecommercial`；内部模块由入口路由，不再逐本占槽位。
 
 ### 方式 D · 手动拷贝
 
@@ -299,7 +316,7 @@ cp -r skill-ecommercial/skills/* ~/.claude/skills/
 
 ### 1 · 自然语言，宿主自动选（最省事）
 
-每本的 `description` 都带触发关键词，直接说人话即可：
+唯一入口的 `description` 已覆盖 19 个模块的触发关键词，直接说人话即可：
 
 ```
 帮我巡一下店，看看费比和投产有没有问题
@@ -312,25 +329,20 @@ cp -r skill-ecommercial/skills/* ~/.claude/skills/
 ### 2 · 斜杠命令，精确指定
 
 ```
-/skill-ecommercial        # L0 总纲 / 路由
-/store-diagnosis          # L1 店铺诊断
-/daily-store-patrol       # L1 每日巡店（直连数据库）
-/domain-growth-ops        # L1 全域增长操盘（推广红绿灯）
-/profit-model             # L1 利润算账
-/customer-asset-ops       # L1 客户资产
+/skill-ecommercial        # 唯一入口：总纲 / 路由，内部模块由入口按需分发
 ```
 
-插件方式安装时带命名空间：`/skill-ecommercial:store-diagnosis`。
+插件方式安装时命名空间为 `/skill-ecommercial:skill-ecommercial`。想精确到某个模块，在消息里点名模块名即可（如「用 store-diagnosis 做店铺诊断」），入口会路由过去。
 
 ### 3 · 不知道用哪本？先走 L0 路由
 
-`skill-ecommercial` 是整套技能库的入口，它自己不执行动作，只回答三件事：**我现在在哪一环？这一环该用哪本？关键公式和阈值是多少？**
+`skill-ecommercial` 是整套技能库的唯一入口，它自己不执行动作，只回答三件事：**我现在在哪一环？这一环该用哪个内部模块？关键公式和阈值是多少？** 下面的模块名都是入口的 `references/<模块名>/GUIDE.md` 路由目标。
 
 或者直接查这张症状速查表：
 
-| 你遇到的情况 | 打开哪本 |
-|---|---|
-| 不知道该用哪本、现在在哪一环 | `skill-ecommercial` |
+| 你遇到的情况 | 路由到哪个模块 |
+|---|---|---|
+| 不知道该用哪个模块、现在在哪一环 | `skill-ecommercial` |
 | 每天开店要做一次全店体检 | `daily-store-patrol` |
 | 费比突然变高，投产好看却不赚钱 | `store-diagnosis` → `profit-model` |
 | 不知道哪个链接该加钱、该停 | `sabc-product-tiering` |
@@ -365,66 +377,69 @@ cp -r skill-ecommercial/skills/* ~/.claude/skills/
 
 ## 技能清单
 
-四层共 **20 个** skill，全部已制作并通过质量门禁。
+对外只注册 **1 个入口技能** `skill-ecommercial`；内部按四层组织 **19 个模块**（每个模块的入口正文在 `skills/skill-ecommercial/references/<模块名>/GUIDE.md`），全部已制作并通过质量门禁。
 
-### L0 · 总纲层（1）
+### 入口 · 总纲与路由（1 个技能槽位）
 
-| Skill | 用途 |
+| 名称 | 用途 |
 |---|---|
-| [`skill-ecommercial`](skills/skill-ecommercial/) | **技能库入口（L0 总纲）**：环境变化、四大金刚、15 条核心公式、爆款四阶段、选路决策树 —— **不知道用哪本时先走这本** |
+| [`skill-ecommercial`](skills/skill-ecommercial/SKILL.md) | **唯一入口（总纲 + 路由）**：环境变化、四大金刚、15 条核心公式、爆款四阶段、选路决策树 + 19 个模块路由表 —— **不知道用哪个模块时先走入口** |
 
-### L1 · 体系层（8 · 跨模块核心方法论）
+### L1 · 体系层（8 个内部模块 · 跨模块核心方法论）
 
-| Skill | 用途 |
+| 名称 | 用途 |
 |---|---|
-| [`store-diagnosis`](skills/store-diagnosis/) | 店铺经营诊断：领先率四档阈值、四层分析法、归因切换法 |
-| [`sabc-product-tiering`](skills/sabc-product-tiering/) | 货盘分级与资源分配：S/A/B/C 判定、预算比例、动态调级 |
-| [`wanxiangtai-wujie`](skills/wanxiangtai-wujie/) | 万相台无界投放：成交机会公式、多品多域、P1-P4 方法论 |
-| [`hit-product-lifecycle`](skills/hit-product-lifecycle/) | 爆款全生命周期：四阶段、LQ/BQ/CQ、叠标体系 |
-| [`customer-asset-ops`](skills/customer-asset-ops/) | 人群资产运营：AIPL/O-AIPL/RFM、召回与复购 |
-| [`profit-model`](skills/profit-model/) | 盈利体系与算账：盈亏平衡 ROI、斩杀线、顺逆差、投产去伪 |
-| [`daily-store-patrol`](skills/daily-store-patrol/) | **每日巡店（数据驱动）**：连 PG 库逐日体检全店 —— 红绿灯表、异动规则库 28 条、重点商品/计划名单、**可直接跑的巡店脚本** |
-| [`domain-growth-ops`](skills/domain-growth-ops/) | **全域增长操盘（决策层）**：智篆商业·老草方法论 —— 推广红绿灯两轴三色与四场景、**推广目标双轨取严与红绿灯报表生成（附可运行脚本）**、费比三口径与系列化核算、人群资产分层、系列看板赛马、Gap 公式、左侧拉新两步验证 |
+| [`store-diagnosis`](skills/skill-ecommercial/references/store-diagnosis/GUIDE.md) | 店铺经营诊断：领先率四档阈值、四层分析法、归因切换法 |
+| [`sabc-product-tiering`](skills/skill-ecommercial/references/sabc-product-tiering/GUIDE.md) | 货盘分级与资源分配：S/A/B/C 判定、预算比例、动态调级 |
+| [`wanxiangtai-wujie`](skills/skill-ecommercial/references/wanxiangtai-wujie/GUIDE.md) | 万相台无界投放：成交机会公式、多品多域、P1-P4 方法论 |
+| [`hit-product-lifecycle`](skills/skill-ecommercial/references/hit-product-lifecycle/GUIDE.md) | 爆款全生命周期：四阶段、LQ/BQ/CQ、叠标体系 |
+| [`customer-asset-ops`](skills/skill-ecommercial/references/customer-asset-ops/GUIDE.md) | 人群资产运营：AIPL/O-AIPL/RFM、召回与复购 |
+| [`profit-model`](skills/skill-ecommercial/references/profit-model/GUIDE.md) | 盈利体系与算账：盈亏平衡 ROI、斩杀线、顺逆差、投产去伪 |
+| [`daily-store-patrol`](skills/skill-ecommercial/references/daily-store-patrol/GUIDE.md) | **每日巡店（数据驱动）**：连 PG 库逐日体检全店 —— 红绿灯表、异动规则库 28 条、重点商品/计划名单、**可直接跑的巡店脚本** |
+| [`domain-growth-ops`](skills/skill-ecommercial/references/domain-growth-ops/GUIDE.md) | **全域增长操盘（决策层）**：智篆商业·老草方法论 —— 推广红绿灯两轴三色与四场景、**推广目标双轨取严与红绿灯报表生成（附可运行脚本）**、费比三口径与系列化核算、人群资产分层、系列看板赛马、Gap 公式、左侧拉新两步验证 |
 
-### L2 · 域层（9 · 单业务域专项）
+### L2 · 域层（9 个内部模块 · 单业务域专项）
 
-| Skill | 用途 |
+| 名称 | 用途 |
 |---|---|
-| [`selection-testing`](skills/selection-testing/) | 选品与测款：七维选品、五大选款法、虚假爆款识别、测图判据、老草测款方法（共鸣词包 / 点击单价进攻 / 相同流量环境） |
-| [`keyword-promo`](skills/keyword-promo/) | 关键词与搜索推广：十三式战法、大词/精准词/长尾词分层、竞品截流 |
-| [`conversion-optimization`](skills/conversion-optimization/) | 转化与客单：决策链路优先级、SKU 五要素、FABE 主图、买家秀五法 |
-| [`pricing-margin`](skills/pricing-margin/) | 定价与费比：科学定价、预留空间公式、最低价管控、费比核算 |
-| [`campaign-playbook`](skills/campaign-playbook/) | 大促作战：六大 S 级大促节奏、报名四要点、蓄水与付费节奏、价盘管控、**双11 三层口径**（2026 备战方法论 / 2024-2025 官方走查 / **2026 官方规则与时间表**） |
-| [`data-metrics`](skills/data-metrics/) | 指标口径与考核维度：四大金刚、8 维度考核、建模路线 |
-| [`visual-material`](skills/visual-material/) | 视觉与素材：素材革命八大入口、每周素材 SOP、主图裂变、AI 主图四法 |
-| [`toolchain-ai`](skills/toolchain-ai/) | 工具链与 AI 提效：千牛 AI/生意管家三层架构、1 店长+6 数字员工、智能体与多 Agent 配置 |
-| [`compliance-medical`](skills/compliance-medical/) | 医疗器械合规红线：禁用词全表、处罚分级、巡检 SOP |
+| [`selection-testing`](skills/skill-ecommercial/references/selection-testing/GUIDE.md) | 选品与测款：七维选品、五大选款法、虚假爆款识别、测图判据、老草测款方法（共鸣词包 / 点击单价进攻 / 相同流量环境） |
+| [`keyword-promo`](skills/skill-ecommercial/references/keyword-promo/GUIDE.md) | 关键词与搜索推广：十三式战法、大词/精准词/长尾词分层、竞品截流 |
+| [`conversion-optimization`](skills/skill-ecommercial/references/conversion-optimization/GUIDE.md) | 转化与客单：决策链路优先级、SKU 五要素、FABE 主图、买家秀五法 |
+| [`pricing-margin`](skills/skill-ecommercial/references/pricing-margin/GUIDE.md) | 定价与费比：科学定价、预留空间公式、最低价管控、费比核算 |
+| [`campaign-playbook`](skills/skill-ecommercial/references/campaign-playbook/GUIDE.md) | 大促作战：六大 S 级大促节奏、报名四要点、蓄水与付费节奏、价盘管控、**双11 三层口径**（2026 备战方法论 / 2024-2025 官方走查 / **2026 官方规则与时间表**） |
+| [`data-metrics`](skills/skill-ecommercial/references/data-metrics/GUIDE.md) | 指标口径与考核维度：四大金刚、8 维度考核、建模路线 |
+| [`visual-material`](skills/skill-ecommercial/references/visual-material/GUIDE.md) | 视觉与素材：素材革命八大入口、每周素材 SOP、主图裂变、AI 主图四法 |
+| [`toolchain-ai`](skills/skill-ecommercial/references/toolchain-ai/GUIDE.md) | 工具链与 AI 提效：千牛 AI/生意管家三层架构、1 店长+6 数字员工、智能体与多 Agent 配置 |
+| [`compliance-medical`](skills/skill-ecommercial/references/compliance-medical/GUIDE.md) | 医疗器械合规红线：禁用词全表、处罚分级、巡检 SOP |
 
-### L3 · 工具层（2 · 可直接跑的技能包）
+### L3 · 工具层（2 个内部模块 · 可直接跑的作业包）
 
-| Skill | 用途 |
+| 名称 | 用途 |
 |---|---|
-| [`trend-keyword-launch`](skills/trend-keyword-launch/) | 趋势词开款引擎：10 步开款流程、词语 7 分类、词包分层、SAB 分级、表格化输出 |
-| [`review-insight-mining`](skills/review-insight-mining/) | 评价挖掘与需求洞察：12 Prompt 链、评价 5 分级、需求地图、冲突点挖掘 |
+| [`trend-keyword-launch`](skills/skill-ecommercial/references/trend-keyword-launch/GUIDE.md) | 趋势词开款引擎：10 步开款流程、词语 7 分类、词包分层、SAB 分级、表格化输出 |
+| [`review-insight-mining`](skills/skill-ecommercial/references/review-insight-mining/GUIDE.md) | 评价挖掘与需求洞察：12 Prompt 链、评价 5 分级、需求地图、冲突点挖掘 |
 
 ---
 
 ## 一本技能长什么样
 
 ```
-skills/<skill-name>/
-├── SKILL.md      核心框架 + 章节索引 + 主题索引（最关键的内容前置）
-├── chapters/     分主题深读文档，按需加载
-├── glossary.md   术语表，每条标注来源笔记
-├── patterns.md   可复用方法：何时用 / 怎么做 / 代价与风险
-├── cheatsheet.md 决策速查：阈值表、决策树、判据、陷阱
-└── scripts/      可执行脚本（可选）
+skills/
+└── skill-ecommercial/              唯一入口（全库只此一个 SKILL.md）
+    ├── SKILL.md                    入口：frontmatter + 总纲 + 19 模块路由表
+    ├── chapters/                   入口自己的分主题深读文档
+    ├── glossary.md / patterns.md / cheatsheet.md
+    └── references/
+        ├── <模块名>/GUIDE.md       内部模块入口正文（无 frontmatter）
+        ├── <模块名>/chapters/      模块分主题深读文档，按需加载
+        ├── <模块名>/glossary.md / patterns.md / cheatsheet.md
+        └── <模块名>/scripts/       可执行脚本（可选，2 个模块带）
 ```
 
 **为什么这样分**
 
-- `SKILL.md` 永远前置 —— 上下文压缩从尾部截断，最重要的内容不能放最后
-- 细节进 `chapters/` 按需加载，不占常驻预算
+- 唯一 `SKILL.md` 永远是入口 —— 上下文压缩从尾部截断，最重要的路由与公式放最前；模块一律 `GUIDE.md`，禁止嵌套 `SKILL.md`
+- 细节进模块 `GUIDE.md` 与 `chapters/` 按需加载，不占常驻预算（按哪一份由入口路由表决定）
 - `cheatsheet.md` 是决策辅助而不是术语表 —— 术语查 `glossary.md` 就行
 - `patterns.md` 强制写明代价，让 agent 知道什么时候**不该**用这个方法
 
@@ -432,14 +447,12 @@ skills/<skill-name>/
 
 ```yaml
 ---
-name: daily-store-patrol     # 必须与目录名一致
-description: "淘宝/天猫店铺每日巡店：……关键词：每日巡店、巡店、红绿灯、费比异常、投产异常……"
+name: skill-ecommercial
+description: "Use when 淘系（淘宝/天猫）运营遇到任何问题：不知该用哪个模块、问题出在哪一环、公式阈值怎么取；要定推广目标、出推广红绿灯报表、每日巡店、店铺诊断；或涉及选品测款、货盘分级、万相台无界投放、新品打爆、人群资产、利润算账、关键词推广、转化优化、定价费比、大促报名、数据指标、素材视觉、千牛与 AI 工具链、医疗器械合规、趋势词开款、评价挖掘。唯一入口，按路由表分发到 19 个内部模块。关键词：电商运营、运营总纲、运营手册、GSV、领先率、SABC。"
 ---
 ```
 
-`description` 写**单行**，内容是「什么时候用 + 覆盖什么 + 触发关键词」——它就是宿主匹配技能的索引。
-L0 入口 `skill-ecommercial` 额外用 `Use when` 起头（给 resolver 的机器可读信号），后面照旧是中文关键词子句；
-审计过程见 [`docs/skill-forge/`](docs/skill-forge/)。
+全库只有入口 `skill-ecommercial` 带 frontmatter（只有 `name` + `description` 两个键）；`description` 写**单行**、`Use when` 起头，覆盖 19 个模块的触发关键词——它就是宿主匹配技能的索引。内部模块的 `GUIDE.md` 不带 frontmatter，靠入口路由表与相对链接被调用。审计过程见 [`docs/skill-forge/`](docs/skill-forge/)。
 
 ---
 
@@ -465,7 +478,7 @@ L0 入口 `skill-ecommercial` 额外用 `Use when` 起头（给 resolver 的机�
 
 ```
 skill-ecommercial/
-├── skills/                    # 20 本技能（每本一个目录）
+├── skills/skill-ecommercial/  # 唯一入口 + references/ 下 19 个内部模块
 ├── scripts/
 │   ├── validate_skills.py     # 质量门禁：10 项检查
 │   ├── install_skills.py      # 安装脚本：自动识别宿主目录
@@ -475,7 +488,7 @@ skill-ecommercial/
 │   ├── 安装指南.md            # 装到哪、怎么装、怎么调、常见问题
 │   ├── 使用说明书.md          # 面向使用者的非技术说明
 │   ├── 技能地图.html          # 可视化技能地图
-│   ├── 技能备份/              # 20 本技能入口正文的可读副本（副本，非权威版）
+│   ├── 技能备份/              # 20 份可读副本：入口 SKILL.md + 19 份模块 GUIDE.md
 │   ├── skill-forge/           # skill-forge 审计留痕（判据 / diff / 逐条归因）
 │   ├── ROADMAP.md             # 四层架构与制作批次
 │   └── SOURCE-NOTES.md        # 来源与可信度
@@ -488,36 +501,36 @@ skill-ecommercial/
 
 ## 质量保障
 
-`scripts/validate_skills.py` 对全部 20 本跑 10 项检查，CI 每次提交自动执行：
+`scripts/validate_skills.py` 校验唯一入口 + 19 个内部模块，CI 每次提交自动执行：
 
-1. 目录结构完整性
-2. frontmatter 合法性，`name` 与目录名一致
-3. `description` 单行且足够触发
-4. `SKILL.md` 正文 token 预算（默认 4000）
+1. 目录结构完整性（单入口 + 19 模块白名单 + 禁止嵌套 `SKILL.md`）
+2. 入口 frontmatter 合法（仅 `name` + `description`），`name` 与目录名一致；模块 `GUIDE.md` 不带 frontmatter
+3. `description` 单行、`Use when` 起头且覆盖 19 模块触发词
+4. 入口 `SKILL.md` 与模块 `GUIDE.md` 正文 token 预算（4000）
 5. 无占位符残留（TODO / TBD / 待补充 / FIXME / lorem）
 6. 章节非空且不过大
 7. `cheatsheet.md` 具决策性（决策标记 + 表格），不是术语罗列
 8. `glossary.md` 条目数与来源标注
 9. `patterns.md` 的「何时用 / 代价」格式
-10. 交叉引用指向真实存在的 skill
+10. 交叉引用指向真实存在的模块（相对 markdown 链接，禁止残留 wikilink）
 
 ```bash
 python scripts/validate_skills.py --root .
-# 检查 20 个 skill：0 error / 0 warn
+# 检查 1 个入口 skill + 19 个内部模块：0 error / 0 warn
 ```
 
 **装完还能再验一次** —— `scripts/verify_install.py` 逐文件比 SHA256，确认宿主里的内容与仓库完全一致（挡住"文件在但内容是旧版"）：
 
 ```bash
 python scripts/verify_install.py
-# ✅ 验收通过：2 个宿主、20 本技能，文件与仓库一致、frontmatter 均为 name+description
+# ✅ 验收通过：2 个宿主、唯一入口 skill-ecommercial（内部模块 19 个），文件与仓库一致、frontmatter 均为 name+description、无旧独立技能残留
 ```
 
-**文档备份也要验** —— `docs/技能备份/` 是 20 本技能入口正文的可读副本，副本会过期，所以同样有门禁：
+**文档备份也要验** —— `docs/技能备份/` 是入口 `SKILL.md` + 19 份模块 `GUIDE.md` 的可读副本，副本会过期，所以同样有门禁：
 
 ```bash
 python scripts/verify_docs_backup.py
-# 备份校验通过：20 本技能入口正文与 skills/ 逐字节一致。
+# 备份校验通过：1 份入口 SKILL.md + 19 份模块 GUIDE.md（共 20 份）与 skills/ 逐字节一致。
 ```
 
 改了 `skills/` 之后重新生成：
@@ -526,7 +539,7 @@ python scripts/verify_docs_backup.py
 python scripts/verify_docs_backup.py --write
 ```
 
-**这套技能自己也接受审计** —— L0 入口跑过 [skill-forge](docs/skill-forge/audit-report.md) 六阶段审计，判据、完整 diff、逐条归因、以及**坏数据对照**全部公开在 [`docs/skill-forge/`](docs/skill-forge/)，包括**没跑成的裁判**。
+**这套技能自己也接受审计** —— 单入口 `skill-ecommercial` 跑过两轮 [skill-forge](docs/skill-forge/audit-report-2026-12-18-entry-merge.md) 审计（2026-10-26 入口重写 + 2026-12-18 单入口重构），判据、完整 diff、逐条归因、以及**坏数据对照**全部公开在 [`docs/skill-forge/`](docs/skill-forge/)，包括**没跑成的裁判**。
 
 ---
 
@@ -537,9 +550,9 @@ python scripts/verify_docs_backup.py --write
 | [`docs/安装指南.md`](docs/安装指南.md) | 要装的人 —— 各宿主目录、4 种安装方式、5 种调用方式、常见问题 |
 | [`docs/使用说明书.md`](docs/使用说明书.md) | 要用的人 —— 非技术语言的分工说明、症状速查表、一分钟速查 |
 | [`docs/技能地图.html`](docs/技能地图.html) | 想知道全貌的人 —— 可视化四层架构（浏览器直接打开） |
-| [`docs/技能备份/`](docs/技能备份/) | 只想看不想装的人 —— 20 本技能入口正文的网页可读副本 |
-| [`docs/skill-forge/`](docs/skill-forge/) | 关心质量的人 —— 入口技能的审计报告、判据、完整 diff、逐条归因 |
-| [`docs/ROADMAP.md`](docs/ROADMAP.md) | 关心设计的人 —— 四层架构、20 本的完整规划、制作批次、已知缺口 |
+| [`docs/技能备份/`](docs/技能备份/) | 只想看不想装的人 —— 入口 SKILL.md + 19 份模块 GUIDE.md 的网页可读副本 |
+| [`docs/skill-forge/`](docs/skill-forge/) | 关心质量的人 —— 单入口两轮审计报告、判据、完整 diff、逐条归因 |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md) | 关心设计的人 —— 四层架构、入口 + 19 模块规划、制作批次、已知缺口 |
 | [`docs/SOURCE-NOTES.md`](docs/SOURCE-NOTES.md) | 关心可信度的人 —— 来源、纪律、验证记录 |
 
 ---
@@ -586,15 +599,15 @@ python scripts/verify_docs_backup.py --write
 **Q：装完 `/skill-name` 说找不到？**
 A：没重启宿主。技能目录在会话启动时扫描。
 
-**Q：Claude 里同时出现 `skill-ecommercial` 和 `taobao-ops-playbook` 两个入口？**
-A：旧的入口目录残留。L0 入口已改名为 `skill-ecommercial`，但改**不会自动删掉**宿主里的旧目录 —— 重装后手动删掉它即可：
+**Q：宿主里还留着旧的 19 个独立技能（或旧的 `taobao-ops-playbook`）怎么办？**
+A：重装时加 `--force`，脚本会把不属于新布局的旧独立技能目录与旧入口**移到备份目录** `skills-legacy-backup-<时间戳>/`（可恢复，不直接删除）：
 
 ```bash
-rm -rf ~/.claude/skills/taobao-ops-playbook          # Claude Code
-rm -rf ~/.minimax/.minimax/skills/taobao-ops-playbook # MiniMax Code
+python scripts/install_skills.py --host claude  --force
+python scripts/install_skills.py --host minimax --force
 ```
 
-（Windows 上把 `~` 换成你的用户目录；不确定装在哪就先用 `python scripts/install_skills.py --list-hosts` 看 ★ 标记。）
+确认新入口工作正常后，再自行清理那个备份目录。先用 `python scripts/install_skills.py --list-hosts` 看 ★ 标记确认宿主路径。
 
 **Q：Claude Code 装插件后说找不到技能？**
 A：多半是用 URL 直链加的市场。要用 Git 方式：`/plugin marketplace add kizemo/skill-ecommercial`。
@@ -603,10 +616,10 @@ A：多半是用 URL 直链加的市场。要用 Git 方式：`/plugin marketpla
 A：符号链接需要管理员权限。加 `--copy`（skills CLI）或用默认的复制模式（仓库脚本）。
 
 **Q：我没有 PostgreSQL，能用吗？**
-A：能。20 本里只有 `daily-store-patrol` 需要数据库（`domain-growth-ops` 的报表脚本**可选**连库，不给库参数就走 Excel 通道），其余都是纯方法论。
+A：能。入口与 19 个内部模块里只有 `daily-store-patrol` 需要数据库（`domain-growth-ops` 的报表脚本**可选**连库，不给库参数就走 Excel 通道），其余都是纯方法论。
 
-**Q：能只装其中几本吗？**
-A：能。`npx skills add <repo> -s 'daily-store-patrol,store-diagnosis'`，或用仓库脚本的 `--only`。
+**Q：能只装其中几个模块吗？**
+A：不能拆开装 —— 对外只注册一个入口技能 `skill-ecommercial`，19 个模块随入口目录一并复制（入口的 `references/` 是它的一部分）。安装后用「点名模块名」让入口路由即可；`--only` 也只接受 `skill-ecommercial`。
 
 **Q：装在哪？C 盘还是 E 盘？**
 A：跑 `python scripts/install_skills.py --list-hosts`，看 ★ 标记 —— 那是脚本实际会写的位置。同一台机器上可能同时存在多个配置根，其中一个是符号链接或空壳。
@@ -630,7 +643,7 @@ python scripts/verify_install.py minimax # 只查 MiniMax Code
 
 **Q：`docs/技能备份/` 是什么？我能直接改里面的文件吗？**
 
-A：那是 20 本技能**入口正文（`SKILL.md`）的可读副本**，给不想 clone、不想装宿主、只想在网页上翻的人看。
+A：那是入口 `SKILL.md` 与 19 份模块 `GUIDE.md`（共 20 份）的**网页可读副本**，给不想 clone、不想装宿主、只想在网页上翻的人看。
 **改它没用** —— 下次同步会被覆盖。**权威版在 [`skills/`](skills/)**，要改就改那边，改完跑：
 
 ```bash
@@ -640,9 +653,9 @@ python scripts/verify_docs_backup.py           # 只校验（CI 跑这个）
 
 **Q：这套技能自己被审计过吗？**
 
-A：L0 入口 `skill-ecommercial` 跑过 [skill-forge](docs/skill-forge/audit-report.md) 六阶段审计。
+A：跑过两轮 [skill-forge](docs/skill-forge/audit-report-2026-12-18-entry-merge.md) 审计：2026-10-26 入口重写，2026-12-18 单入口重构。
 审计留痕全公开，包括**没跑成的那一格裁判**（LLM rubric 因本机无裁判通道而 skipped）和**坏数据对照**
-（自写的 spot check 器在故意做坏的副本上只过 6/15，逐条报得出）。详见 [`docs/skill-forge/`](docs/skill-forge/)。
+（单入口 spot check 器在故意做坏的副本上只过 2/15，逐条报得出；旧多技能版为 6/15）。详见 [`docs/skill-forge/`](docs/skill-forge/)。
 
 **Q：双11 那本里的报名截止时间是 2026 的吗？**
 A：分三层看 —— **ch06 是 2026 方法论**（资产召回、一品多链、10/15-11/14 窗口）；**ch07 是 2024/2025 官方走查**（报名四步曲、先涨后降阈值、达摩盘活动 —— **动作骨架，日期全部失效**）；**ch08 是 2026 当年官方规则**（报名 09-21 起、预售报名 **10/15 19:59** 截止、现货报名 **10/19 23:59** 截止、现货售卖 **10/20 20:00 – 11/13 23:59**）。⚠️ ch08 的**类目让利档位表**与**价格校验期/涨幅阈值**仍未验证，落地前回千牛后台核对。
@@ -654,12 +667,12 @@ A：最容易错的一格 —— 2025 是「**店铺报名**」（天猫 10/20 0
 
 ## 参与贡献
 
-**加一本新技能**
+**加一个内部模块**
 
-1. 建目录 `skills/<skill-name>/`，放 `SKILL.md` + `chapters/` + `glossary.md` + `patterns.md` + `cheatsheet.md`
-2. `SKILL.md` 的 frontmatter 只写 `name` 和 `description`，`name` 与目录名一致
-3. `description` 写成「什么时候用 + 覆盖什么 + 触发关键词」的单行
-4. 重要内容前置，控制在 4000 tokens 内
+1. 在 `skills/skill-ecommercial/references/<模块名>/` 下放 `GUIDE.md` + `chapters/` + `glossary.md` + `patterns.md` + `cheatsheet.md`
+2. 不加 frontmatter，`GUIDE.md` 首行写 `> 内部模块｜入口：[SKILL.md](../../SKILL.md)`；禁止嵌套 `SKILL.md`
+3. 在入口 `SKILL.md` 的路由表与 `description` 触发词里挂上这个模块（`references/<模块名>/GUIDE.md` 相对链接）
+4. 入口正文与模块 GUIDE 都控制在 4000 tokens 内
 5. 跑 `python scripts/validate_skills.py --root .` 直到 0 error / 0 warn
 6. 跑 `python scripts/verify_docs_backup.py --write` 同步 `docs/技能备份/`
 7. 提 PR
@@ -668,7 +681,7 @@ A：最容易错的一格 —— 2025 是「**店铺报名**」（天猫 10/20 0
 
 - 数字必须能追到来源（知识库原文或数据库实测）
 - 素材冲突标「口径冲突，需复核」，缺失标「未验证」
-- 交叉引用用 `[[skill-name]]`
+- 交叉引用用相对 markdown 链接（如 `[store-diagnosis](references/store-diagnosis/GUIDE.md)`），禁止 wikilink
 - 改完 `skills/` 记得跑 `python scripts/verify_docs_backup.py --write`，否则 CI 的备份漂移校验会红
 
 **想让入口技能更准**

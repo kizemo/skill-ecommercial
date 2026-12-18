@@ -3,7 +3,7 @@
 > 来源知识库：`taobao-operation`（Obsidian，2112 篇 Markdown / 49MB / 10 大业务模块）
 > 语料入库：GBRain host brain，source `taobao-operation`，2013 页 / 24077 chunks / 链接图谱已抽取
 > 数据侧增量：本机 PostgreSQL（`taobao` 库店铺侧 + `erp` 库交易成本侧），7 个淘宝店铺实测
-> 规划日期：2026-10-24（2026-10-25 补齐双11 与老草测款方法；2026-10-26 L0 入口按 skill-forge 审计重写）　｜　**状态：20 个 skill 全部制作完成，质量门禁 0 error / 0 warn；两个宿主均已安装验收**
+> 规划日期：2026-10-24（2026-10-25 补齐双11 与老草测款方法；2026-10-26 L0 入口按 skill-forge 审计重写；2026-12-18 单入口重构：20 个独立技能收成 1 个入口 + 19 个内部模块）　｜　**状态：唯一入口 skill-ecommercial + 19 个内部模块全部制作完成，质量门禁 0 error / 0 warn；两个宿主均已安装验收**
 
 ---
 
@@ -37,19 +37,21 @@ L3 工具层  2 个可直接跑的技能包
       trend-keyword-launch · review-insight-mining
 ```
 
+> 2026-12-18 起对外只注册唯一入口 `skill-ecommercial`；上面 19 个名称是入口内部模块名，实现在 `skills/skill-ecommercial/references/<模块名>/GUIDE.md`，入口 `SKILL.md` 的路由表负责分发。
+
 **依赖关系**：L0 引用全部；L1 内部互引（如 store-diagnosis 的结论落到 sabc-product-tiering 调级、wanxiangtai-wujie 的计划落到 profit-model 算账）；L2 引用 L1，不反向依赖；L3 独立可跑。
 
 **数据侧 skill**：`daily-store-patrol` 是唯一直接连生产数据库的 skill —— 它把 PG 里的 ERP 每日订单/成本/推广费用 与 店铺侧流量/客户资产/万相台推广 落成一条每日巡店流水线，含可运行脚本。
 
 ---
 
-## 三、Skill 清单
+## 三、模块清单（入口 + 19 个内部模块）
 
-### L0 — 总纲层（1 个）
+### L0 — 总纲层（唯一入口，1 个技能槽位）
 
 | Skill | 用途 | 核心交付 |
 |---|---|---|
-| `skill-ecommercial` | 淘宝运营全链路导航与总纲 | 10 大模块地图、15 条核心公式、四大金刚指标、店铺生命周期四阶段、选路决策树、全部 skill 索引、**铁律 / 何时用不用 / 五步路由流程 / 误区与红线 / 输出格式 / 验收清单 / 读文件条件**（2026-10-26 按 skill-forge 审计重写） |
+| `skill-ecommercial` | 淘宝运营全链路导航与总纲（对外唯一入口，路由到 19 个内部模块） | 10 大模块地图、15 条核心公式、四大金刚指标、店铺生命周期四阶段、选路决策树、全部 skill 索引、**铁律 / 何时用不用 / 五步路由流程 / 误区与红线 / 输出格式 / 验收清单 / 读文件条件**（2026-10-26 按 skill-forge 审计重写） |
 
 ### L1 — 体系层（8 个）
 
@@ -101,17 +103,24 @@ L3 工具层  2 个可直接跑的技能包
 | **批次 8** | `domain-growth-ops` ch09（推广目标制定与红绿灯判定）+ 报表脚本 | 把「推广红绿灯」从**只有判定规则**补成**能从数据出报表**：① 目标从哪来 —— 利润约束（底线）与历史基线（可达）双轨取严；② 11 项指标口径按真实模板逐格反推钉死；③ 落成可运行脚本（Excel 通道做商品/系列级、PG 通道做店铺/计划级），并把 PG 侧实测到的五个口径坑写进方法论 | ✅ 1 章完成，96 → 97 章；脚本 45 项自检断言全绿、真实模板与 7 店 PG 双通道跑通 |
 | **批次 9** | L0 入口按 skill-forge 审计重写 + 文档备份上线 | 把 L0 入口这个**路由层**当成被审计对象：① `description` 从「自我介绍式 + 19 个关键词」改成**路由触发器**（`Use when` + 6 个关键词），index 档 **214 → 100 tok**（这一档每会话都付）；② 正文补铁律 / 何时用不用 / 五步路由流程 / 误区与红线 / 输出格式 / 验收清单 / 读文件条件六块；③ 审计留痕（判据 / 完整 diff / **逐条归因** / **坏数据对照**）公开到 `docs/skill-forge/`；④ `docs/技能备份/` 提供 20 本入口正文的可读副本 + 防漂移门禁 | ✅ L0 重写完成（+113/−27 行，**未增删任何阈值数字**）；三裁判 det/spot 通过、rubric 跳过（无裁判通道，如实标注）；备份 20/20 一致 |
 
+| **批次 10** | 单入口重构：20 个独立技能收成 1 个入口 + 19 个内部模块 | 宿主只注册 1 个技能槽位：入口 `SKILL.md` 带路由表与 19 模块触发词，原 19 个 `SKILL.md` 改为 `references/<模块名>/GUIDE.md`（无 frontmatter）；会话级 index 4723 → 221 tok（−95.3%）；门禁 / 安装 / 备份 / 验收脚本同步升级，旧独立技能重装时自动移到备份目录 | ✅ 1 入口 + 19 模块，门禁 0 error / 0 warn；坏数据夹具 spot check 2/15 |
+
 **制作方式**：L0、L3 与 L2 中的 `selection-testing` / `trend-keyword-launch` / `review-insight-mining` 由主线统一产出以保证样板质量；其余 L1/L2 批量部分并行产出，每个 worker 独占自己的 skill 目录，互不交叉写入。
 
-每个 skill 统一结构：
+每个模块统一结构：
 
 ```
-skills/<skill-name>/
-├── SKILL.md        核心框架 + 章节索引 + 主题索引 + 使用说明
-├── chapters/       分主题深读文档（按需加载）
-├── glossary.md     术语表（每条标注出处）
-├── patterns.md     可复用方法与套路（何时用 / 怎么做 / 代价）
-└── cheatsheet.md   决策速查（阈值表 / 决策树 / 判据 / 口径陷阱）
+skills/skill-ecommercial/
+├── SKILL.md                唯一入口：frontmatter + 总纲 + 19 模块路由表
+├── chapters/               入口分册
+├── glossary.md / patterns.md / cheatsheet.md
+└── references/<模块名>/
+    ├── GUIDE.md            模块正文（无 frontmatter）
+    ├── chapters/           分主题深读文档（按需加载）
+    ├── glossary.md         术语表（每条标注出处）
+    ├── patterns.md         可复用方法与套路（何时用 / 怎么做 / 代价）
+    ├── cheatsheet.md       决策速查（阈值表 / 决策树 / 判据 / 口径陷阱）
+    └── scripts/            可执行脚本（可选）
 ```
 
 ---
@@ -120,11 +129,11 @@ skills/<skill-name>/
 
 **约定**：
 
-- SKILL.md 正文 < 4000 tokens（前置压缩风险：上下文压缩从尾部截断，最重要的放最前）
+- 入口 `SKILL.md` 与模块 `GUIDE.md` 正文 < 4000 tokens（前置压缩风险：上下文压缩从尾部截断，最重要的放最前）
 - 每个 skill 至少 1 张 cheatsheet.md，且必须是**决策规则**而非术语罗列
 - 所有数字必须来自知识库原文，**不得凭空补全**；无法验证的标注「未验证」
 - 保留专名原样，不意译
-- 交叉引用用 `[[skill-name]]` 相对链接
+- 交叉引用用相对 markdown 链接（禁止 wikilink）；模块间引用写明 `references/<模块名>/GUIDE.md` 相对路径
 
 **自动化校验**：`scripts/validate_skills.py`（CI 见 `.github/workflows/validate-skills.yml`）
 
@@ -132,11 +141,11 @@ skills/<skill-name>/
 python scripts/validate_skills.py --root .
 ```
 
-检查项：目录结构完整性 → frontmatter 合法性与 `name`/目录名一致 → description 单行且足够触发 → SKILL.md token 预算 → 占位符残留 → 章节非空 → cheatsheet 决策性（决策标记 + 表格）→ glossary 条目数与来源标注 → patterns 的「何时用/代价」格式 → 交叉引用指向真实存在的 skill。
+检查项：目录结构完整性（唯一入口 + 19 模块白名单、禁止嵌套 `SKILL.md`）→ 入口 frontmatter 合法（仅 `name`+`description`）与 `name`/目录名一致 → description 单行、`Use when` 起头且覆盖 19 模块触发词 → 入口/模块 token 预算 → 占位符残留 → 章节非空 → cheatsheet 决策性（决策标记 + 表格）→ glossary 条目数与来源标注 → patterns 的「何时用/代价」格式 → 交叉引用指向真实模块且无死链、无 wikilink。
 
 退出码：`0` = 全部通过，`1` = 有 ERROR，`2` = 用法错误。
 
-**当前状态**：20 个 skill —— **0 error / 0 warn**。
+**当前状态**：1 个入口 skill + 19 个内部模块 —— **0 error / 0 warn**。
 
 ---
 

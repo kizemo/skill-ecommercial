@@ -88,7 +88,7 @@
 **怎么做**：
 1. 算每个品的 `顺逆差 = 单品成交金额占比 − 单品推广花费占比`
 2. 正向 → 加大预算；负向 → 优化或淘汰
-3. 配合 S/A/B/C 分级一起用（见 `[[sabc-product-tiering]]`）
+3. 配合 S/A/B/C 分级一起用（见 [sabc-product-tiering](references/sabc-product-tiering/GUIDE.md)）
 
 **代价与风险**：只看绝对投产会偏向高客单大品，顺逆差才能看出"小花费撬大成交"的品。
 

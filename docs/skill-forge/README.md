@@ -7,7 +7,8 @@
 
 | 文件 | 内容 |
 |---|---|
-| [`audit-report.md`](audit-report.md) | **正式审计报告**：三裁判结论（含未运行的那一格）、Cost（两套口径）、Change 摘要、**逐条归因**、改了什么/没改什么、未验证清单、复现步骤 |
+| [`audit-report.md`](audit-report.md) | **2026-10-26 审计报告**：三裁判结论（含未运行的那一格）、Cost（两套口径）、Change 摘要、**逐条归因**、改了什么/没改什么、未验证清单、复现步骤 |
+| [`audit-report-2026-12-18-entry-merge.md`](audit-report-2026-12-18-entry-merge.md) | **2026-12-18 单入口重构审计报告**：20 本独立技能合并为唯一入口 `skill-ecommercial`，含三裁判、Cost（index 4723→221）、坏数据 2/15、逐条归因与未验证清单 |
 | [`spot-check.md`](spot-check.md) | 规则化 spot check 的**逐行判据**与结果，以及**坏数据对照**（证明检查器有牙） |
 | [`change.diff`](change.diff) | `SKILL.md` 的完整 diff（+113 / −27 行） |
 | [`benchmark.jsonl`](benchmark.jsonl) | Phase 2 bootstrap 生成的 15 行 benchmark（模板行，**不是**路由评测集） |

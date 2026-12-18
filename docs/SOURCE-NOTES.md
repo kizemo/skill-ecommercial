@@ -90,7 +90,7 @@ GBRain 的 tsvector 使用英文分词器，中文查询零命中：
 host brain 未配置 chat-model key（`models.think → anthropic:claude-opus-4-7`，但 `ANTHROPIC_API_KEY` 缺失），`think` 只能返回已收集证据、不做合成。`claude-cli` provider 状态为 ready，但需要确认其模型标识才能指定。
 
 **6. 链接图谱稀疏**
-抽取结果：`links_created: 117`，`skipped_missing_target: 5370`。原因：知识库 Phase 2 迁移压平了目录结构，但笔记内的 wikilink 大量仍指向旧路径（如 `[[陪跑/2026-05-10-...]]`），**断链率很高**。这本身是知识库的一个待修复问题。
+抽取结果：`links_created: 117`，`skipped_missing_target: 5370`。原因：知识库 Phase 2 迁移压平了目录结构，但笔记内的 wikilink 大量仍指向旧路径（如旧写法 `[[陪跑/2026-05-10-...]]` 指向已迁移的目录），**断链率很高**。这本身是知识库的一个待修复问题。
 
 ### 因此，本次分析采用的三条路径
 
@@ -181,9 +181,21 @@ HANDOFF 记录的 P1/P2 两个缺口，核实后发现**素材不在你以为的
 | frontmatter 键 | `name` + `description` + `triggers`/`mutating`/`version`/`brain_first`/`when_to_use` | **只允许 `name` + `description`**（Anthropic Agent Skills 开放格式；`.work/HANDOFF.md` §二第 5 条明写「优先于 skill-forge 的布局」） | **不加**。宿主忽略未知键 = 纯开销；仓库门禁会判「frontmatter 多余键」 |
 | `description` 前缀 | 必须 `Use when` / `Load when` 开头 | 中文关键词 description | **采纳**，做成中英混排：`Use when` + 中文关键词子句。工具的确定性 trace 与 rubric 都硬性要求它，代价 3 token，不破坏中文关键词机制 |
 | 关键词量 | 「2-3 个例子，不是关键词堆砌」 | 关键词即触发器 | **两个都满足**：19 → 6 个；且**故意不给**「店铺诊断 / 货盘分级 / 爆款阶段 / 选品测款」——那些属于对应专项技能，抢它们会违反 MECE |
-| 条件内容目录 | 放 `references/` | 本仓库用 `chapters/` + 三件套 | **不改目录结构**。`chapters/` 就是本仓库版的 spoke；评分表第 7 行的启发式只认目录名，是工具假设不是质量判断 |
+| 条件内容目录 | 放 `references/` | 本仓库用 `chapters/` + 三件套 | **2026-12-18 起两者兼得**：`references/<模块名>/GUIDE.md` 承载 19 个内部模块，模块内条件内容仍放 `chapters/` + 三件套；入口 `SKILL.md` 的章节与路由表是需常驻的骨架 |
 
 完整审计报告、**完整 diff**、三裁判结论（含**没跑成的那一格**）与**坏数据对照**在 [`docs/skill-forge/`](skill-forge/)。
+
+### 本轮无新增素材：单一入口重构（2026-12-18）
+
+这一轮**同样没有引入任何新素材、没有增删任何阈值数字**。改的是交付形态与路由：
+
+| 改动 | 数据来源 |
+|---|---|
+| 19 个独立技能 `SKILL.md` 改为 `references/<模块名>/GUIDE.md`（去 frontmatter） | 原 19 份入口正文原样迁移，只压缩头部与触发词块（触发词统一由入口 `description` 承载） |
+| 唯一入口 `skills/skill-ecommercial/SKILL.md` 重写路由表 | 原 20 本技能的名称、层级与用途，全部来自本仓库既有清单与 `docs/ROADMAP.md` |
+| `docs/技能备份/` 备份布局更新 | `scripts/verify_docs_backup.py` 按新深度重写链接前缀，20 份副本与 `skills/` 逐字节同源 |
+
+入口 description 的路由关键词直接取自 19 个模块原 description 的触发词；路由表目标取自各模块原路径。**没有新判断**。
 
 ---
 
