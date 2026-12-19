@@ -209,6 +209,7 @@ $ python skills/skill-ecommercial/references/domain-growth-ops/scripts/red_green
 | **双11 备战 2026** | `campaign-playbook` ch06 | 资产召回三类、10/15-11/14 节奏窗口、一品多链、SKU 级独立展示、规避系统比价、AI 视觉升级 |
 | **双11 官方落地** | `campaign-playbook` ch07 | 活动准备四步曲、先涨后降价格管控、红线价、达摩盘双11 活动（**2024/2025 口径**） |
 | **双11 招商规则 2026** | `campaign-playbook` ch08 | **当年官方口径**：报名与节奏时间表、官方立减玩法、价格管控、服务规则、活动会场（**平台规则页 + 多源转述**） |
+| **618 执行与复盘闭环** | `campaign-playbook` ch09 | 2026 执行三清单（开门红前/中/收尾）· 2025 官方第二波价盘校验 · 复盘四套指标与整合五步 · 新店启动素材评估（`冷启动.md` 为 stub，不得当原文） |
 
 同时：`domain-growth-ops` 的 ch08 速查表补齐了预算配比与边际拐点阈值；仓库门禁维持 **20 skill / 0 error / 0 warn**，CI 每次 push 自动跑。
 
@@ -351,7 +352,7 @@ cp -r skill-ecommercial/skills/* ~/.claude/skills/
 | 费比红线、推广红绿灯、该给谁加钱该停谁 | `domain-growth-ops` |
 | **要一份推广红绿灯报表 / 目标该定多少** | `domain-growth-ops` ch09 + 报表脚本 |
 | 搜索没点击、排名被抢 | `keyword-promo` |
-| 有流量没成交、主图/详情页要改 | `conversion-optimization` |
+| 有流量没成交、主图/详情页要改、客单价上不去或要搭多链接矩阵 | `conversion-optimization` |
 | 定价、活动空间、最低价 | `pricing-margin` |
 | 大促节奏、蓄水、价盘 | `campaign-playbook` |
 | 双11 备盘、链接矩阵、资产召回 | `campaign-playbook` |
@@ -363,7 +364,7 @@ cp -r skill-ecommercial/skills/* ~/.claude/skills/
 | 链接处在爆款哪个阶段、标签怎么叠 | `hit-product-lifecycle` |
 | 主图素材、视觉升级 | `visual-material` |
 | 千牛 AI、生意管家、智能体怎么配 | `toolchain-ai` |
-| 禁用词、资质、处罚风险 | `compliance-medical` |
+| 禁用词、资质、处罚风险、四品类打法（家用 / 中医 / 敷料） | `compliance-medical` |
 | 要开一款新品、趋势词怎么找 | `trend-keyword-launch` |
 | 差评里藏着什么需求 | `review-insight-mining` |
 
@@ -404,13 +405,13 @@ cp -r skill-ecommercial/skills/* ~/.claude/skills/
 |---|---|
 | [`selection-testing`](skills/skill-ecommercial/references/selection-testing/GUIDE.md) | 选品与测款：七维选品、五大选款法、虚假爆款识别、测图判据、老草测款方法（共鸣词包 / 点击单价进攻 / 相同流量环境） |
 | [`keyword-promo`](skills/skill-ecommercial/references/keyword-promo/GUIDE.md) | 关键词与搜索推广：十三式战法、大词/精准词/长尾词分层、竞品截流 |
-| [`conversion-optimization`](skills/skill-ecommercial/references/conversion-optimization/GUIDE.md) | 转化与客单：决策链路优先级、SKU 五要素、FABE 主图、买家秀五法 |
+| [`conversion-optimization`](skills/skill-ecommercial/references/conversion-optimization/GUIDE.md) | 转化与客单：决策链路优先级、SKU 五要素与策划、FABE 主图、买家秀五法、客单价分层与多链接矩阵、爆款三要素、竞品防守三不原则、展现价值与转化漏斗诊断 |
 | [`pricing-margin`](skills/skill-ecommercial/references/pricing-margin/GUIDE.md) | 定价与费比：科学定价、预留空间公式、最低价管控、费比核算 |
-| [`campaign-playbook`](skills/skill-ecommercial/references/campaign-playbook/GUIDE.md) | 大促作战：六大 S 级大促节奏、报名四要点、蓄水与付费节奏、价盘管控、**双11 三层口径**（2026 备战方法论 / 2024-2025 官方走查 / **2026 官方规则与时间表**） |
+| [`campaign-playbook`](skills/skill-ecommercial/references/campaign-playbook/GUIDE.md) | 大促作战：六大 S 级大促节奏、报名四要点、蓄水与付费节奏、价盘管控、**双11 三层口径**（2026 备战方法论 / 2024-2025 官方走查 / **2026 官方规则与时间表**）、**618 执行清单与复盘闭环**（2026 执行 / 2025 官方价盘 / 复盘整合） |
 | [`data-metrics`](skills/skill-ecommercial/references/data-metrics/GUIDE.md) | 指标口径与考核维度：四大金刚、8 维度考核、建模路线 |
 | [`visual-material`](skills/skill-ecommercial/references/visual-material/GUIDE.md) | 视觉与素材：素材革命八大入口、每周素材 SOP、主图裂变、AI 主图四法 |
 | [`toolchain-ai`](skills/skill-ecommercial/references/toolchain-ai/GUIDE.md) | 工具链与 AI 提效：千牛 AI/生意管家三层架构、1 店长+6 数字员工、智能体与多 Agent 配置 |
-| [`compliance-medical`](skills/skill-ecommercial/references/compliance-medical/GUIDE.md) | 医疗器械合规红线：禁用词全表、处罚分级、巡检 SOP |
+| [`compliance-medical`](skills/skill-ecommercial/references/compliance-medical/GUIDE.md) | 医疗器械合规红线：禁用词全表、处罚分级、巡检 SOP；四品类打法（家用 / 中医器械 / 医用敷料 / 器械电商）与好雅乐四高人群专项 |
 
 ### L3 · 工具层（2 个内部模块 · 可直接跑的作业包）
 
@@ -571,25 +572,25 @@ python scripts/verify_docs_backup.py --write
 | 50-客户与私域 | 13 | `customer-asset-ops` |
 | 80-店铺后台与工具 | 12 | `toolchain-ai` |
 | 60-活动与大促 | 11 | `campaign-playbook` |
-| 90-平台规则与合规 | 10 | `compliance-medical` |
-| **40-转化与客单** | **4** | `conversion-optimization` —— **全库最稀疏模块，该技能相对单薄，是下一批补强的重点** |
+| 90-平台规则与合规 | 10 | `compliance-medical`（2026-12-19 P6 另从 10-战略与商业模式 4 篇概念笔记 + 95 运营笔记 2 篇 + 01-Projects 好雅乐坐诊提炼 2 篇补入 ch06 四品类打法） |
+| **40-转化与客单** | **4** | `conversion-optimization` —— 模块目录 4 篇（最稀疏），但转化/客单主题已于 2026-12-19 P4 从 20/30/95 模块补入 6 篇素材（ch06–ch08），不再单薄 |
 
 **边界**
 
 - **只覆盖淘系**（淘宝 / 天猫）。京东、拼多多、抖音的对应方法论在知识库中另有笔记，尚未 skill 化
-- **医疗器械相关内容仅适用于医疗器械类目**（`compliance-medical`）
+- **医疗器械相关内容仅适用于医疗器械类目**（`compliance-medical`）；四品类经营数字来自概念笔记与坐诊提炼，冲突见 `compliance-medical` ch06 §六
 - **ERP 商品编码 ↔ 万相台宝贝ID 两套编码尚未对齐**，潜力品识别只能人工映射，已在技能中标注「未验证」
 - 阈值是 2026 上半年快照，**落地前核对当期平台公告**
-- **大促规则按年份标注，分三层**：`campaign-playbook` ch06 = 2026 备战方法论（少壮讲义）｜ch07 = **2024/2025 官方走查**（动作骨架，日期全部失效）｜ch08 = **2026 当年官方规则**（报名与节奏时间表可直接用）
+- **大促规则按年份标注，分三层**：`campaign-playbook` ch06 = 2026 备战方法论（少壮讲义）｜ch07 = **2024/2025 官方走查**（动作骨架，日期全部失效）｜ch08 = **2026 当年官方规则**（报名与节奏时间表可直接用）；**618 同理**：ch09 §一～§二 = 2026 执行清单｜§三 = **2025 官方第二波价盘校验**（日期与玩法失效）｜§四 = **按原文落点整合的复盘五步**（非原文 SOP，复盘完整 SOP 素材未覆盖）
 - ⚠️ **ch08 是本库唯一的新来源层**：内容取自**平台官方规则页 + 多家媒体转述**，不是知识库原文。媒体转述之间逐项一致，但**类目让利档位表、2026 价格校验期与涨幅阈值未验证**，落地前回千牛后台核对
 
 **后续可补**（按优先级）
 
-1. **40-转化与客单模块补强** —— 该模块仅 4 篇、3 篇尚未覆盖，`conversion-optimization` 是当前最薄的一本
+1. ~~**40-转化与客单模块补强**~~ —— **2026-12-19 P4 已完成**：从 20/30/95 模块补 6 篇素材，`conversion-optimization` 新增 ch06 客单价分层与多链接矩阵 / ch07 SKU 策划与竞品防守 / ch08 展现价值与转化漏斗诊断（余下未验证项见 `docs/SOURCE-NOTES.md`）
 2. **2026 官方规则的类目档位与校验期阈值** —— ch08 已补齐时间表与玩法，但**让利档位表**与**价格校验期/涨幅阈值**仍需从千牛后台导出官方原文后入库
-3. **医疗器械四品类打法** —— 家用 / 中医器械 / 医用敷料 / 器械电商，库内均为概念 stub
-4. **关键词十三式后 8 式** —— 素材只完整提取到第 5 式，后 8 式无可引用正文
-5. **618 项目级复盘闭环 / 新店启动项目** —— 三个项目目录仍是 Phase 4 stub
+3. ~~**医疗器械四品类打法**~~ —— **2026-12-19 P6 已完成**：`compliance-medical` 新增 ch06（家用 / 中医器械 / 医用敷料 / 器械电商四品类 + 好雅乐四高人群专项）；四品类经营数字为概念笔记口径、未核对当期平台公告，6 项资质/口径冲突已并列登记（余下未验证项见 `docs/SOURCE-NOTES.md`）
+4. ~~**关键词十三式后 8 式**~~ —— **2026-12-19 P7 已完成**：`keyword-promo` 新增 ch06，补齐第六式品牌词计划 + 总纲2 七篇（创意互补 / 精准词扩词 / 省油宝 / 流量智选词包 / 卖点词包 / 趋势明星 / 智能选品），共 13 个计划模板（编号顺排口径冲突见 `docs/SOURCE-NOTES.md`）
+5. ~~**618 项目级复盘闭环**~~ —— **2026-12-19 P8 已完成**：`campaign-playbook` 新增 ch09（2026 执行三清单 + 2025 官方第二波价盘校验 + 复盘整合五步）；**新店启动项目仍缺**（目录 placeholder，`冷启动.md` 为 Phase 4 stub 二次加工，不得当原文引用）
 6. 京东 / 拼多多 / 抖音对应技能、更多行业类目合规包、趋势词开款与评价挖掘的自动化脚本
 
 ---

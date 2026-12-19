@@ -1,0 +1,67 @@
+{"id": "HQ-001", "query": "先帮我做今天的每日巡店", "expected": "daily-store-patrol", "class": "direct", "cue": "description「每日巡店」／§八 每天开店检查：全店异动扫描、红绿灯表、今日行动清单"}
+{"id": "HQ-002", "query": "帮我出一份推广红绿灯报表，看哪些计划该调预算", "expected": "domain-growth-ops", "class": "direct", "cue": "description「出推广红绿灯报表」／§八 推广红绿灯：该不该加预算"}
+{"id": "HQ-003", "query": "帮我做一次店铺诊断，看投产假好和领先率", "expected": "store-diagnosis", "class": "direct", "cue": "description「店铺诊断」／§八 钱花在哪没生效、投产假好、领先率判读"}
+{"id": "HQ-004", "query": "帮我给全店做货盘分级", "expected": "sabc-product-tiering", "class": "direct", "cue": "description「货盘分级」／§八 货盘分级、预算分配、动销结构"}
+{"id": "HQ-005", "query": "万相台无界投放的计划怎么搭？", "expected": "wanxiangtai-wujie", "class": "direct", "cue": "description「万相台无界投放」／§八 怎么把计划搭起来"}
+{"id": "HQ-006", "query": "新品打爆的节奏怎么安排？", "expected": "hit-product-lifecycle", "class": "direct", "cue": "description「新品打爆」／§八 新品打爆、爆款阶段判断、标签叠加"}
+{"id": "HQ-007", "query": "人群资产怎么运营和召回？", "expected": "customer-asset-ops", "class": "direct", "cue": "description「人群资产」／§八 人群资产、召回、老客复购"}
+{"id": "HQ-008", "query": "帮我做利润算账，看盈亏平衡", "expected": "profit-model", "class": "direct", "cue": "description「利润算账」／§八 算账、盈亏平衡、斩杀线、投产去伪"}
+{"id": "HQ-009", "query": "帮我做选品测款，看这个新品该怎么测", "expected": "selection-testing", "class": "direct", "cue": "description「选品测款」／§八 选品、七维评估、测款测图"}
+{"id": "HQ-010", "query": "关键词推广怎么布局大词和长尾词？", "expected": "keyword-promo", "class": "direct", "cue": "description「关键词推广」／§八 搜索流量、大词卡位、竞品截流"}
+{"id": "HQ-011", "query": "转化优化该从主图和 SKU 哪里入手？", "expected": "conversion-optimization", "class": "direct", "cue": "description「转化优化」／§八 转化率低、主图/SKU/详情页优化"}
+{"id": "HQ-012", "query": "定价费比怎么算，最低价怎么管控？", "expected": "pricing-margin", "class": "direct", "cue": "description「定价费比」／§八 定价、费比、最低价管控"}
+{"id": "HQ-013", "query": "大促报名要注意什么，节奏怎么排？", "expected": "campaign-playbook", "class": "direct", "cue": "description「大促报名」／§八 618/双11 节奏、蓄水、报名"}
+{"id": "HQ-014", "query": "数据指标的口径和考核维度怎么定？", "expected": "data-metrics", "class": "direct", "cue": "description「数据指标」／§八 指标口径、考核维度、建模路线"}
+{"id": "HQ-015", "query": "素材视觉该怎么升级？", "expected": "visual-material", "class": "direct", "cue": "description「素材视觉」／§八 素材、视觉升级、八大流量入口"}
+{"id": "HQ-016", "query": "千牛和 AI 工具链怎么用起来提效？", "expected": "toolchain-ai", "class": "direct", "cue": "description「千牛与 AI 工具链」／§八 千牛/生意管家/AI 提效/Agent 配置"}
+{"id": "HQ-017", "query": "医疗器械合规在详情页上有哪些红线？", "expected": "compliance-medical", "class": "direct", "cue": "description「医疗器械合规」／§八 医疗器械合规红线与巡检"}
+{"id": "HQ-018", "query": "趋势词开款具体怎么操作？", "expected": "trend-keyword-launch", "class": "direct", "cue": "description「趋势词开款」／§八 趋势词开款与投放自动化"}
+{"id": "HQ-019", "query": "评价挖掘能产出什么洞察？", "expected": "review-insight-mining", "class": "direct", "cue": "description「评价挖掘」／§八 评价挖掘 → 需求洞察 → 爆款方向"}
+{"id": "HQ-020", "query": "每天早上开店要检查哪些东西？能不能自动扫一遍全店异动并给出今天的行动清单？", "expected": "daily-store-patrol", "class": "colloquial", "cue": "§八 每天开店检查：全店异动扫描、红绿灯表、今日行动清单"}
+{"id": "HQ-021", "query": "今天该先动哪三件事？帮我出一张红绿灯表和行动清单", "expected": "daily-store-patrol", "class": "colloquial", "cue": "ch04 §二「今天该先动哪三件事」→ daily-store-patrol"}
+{"id": "HQ-022", "query": "这个计划费比超了，该加钱还是该停？", "expected": "domain-growth-ops", "class": "colloquial", "cue": "ch04 §二「费比超了，该加该减」→ domain-growth-ops"}
+{"id": "HQ-023", "query": "这个引流款费比很高，要不要直接砍掉？还是其实可能是绿灯？", "expected": "domain-growth-ops", "class": "colloquial", "cue": "ch04 §二「某个引流款费比高要不要砍」→ domain-growth-ops（ch06 病例①）"}
+{"id": "HQ-024", "query": "投产数据看着挺好看，可是销售额一直在跌，问题出在哪？", "expected": "store-diagnosis", "class": "colloquial", "cue": "ch04 §二「投产很好看但销售在跌」→ store-diagnosis"}
+{"id": "HQ-025", "query": "有个品一直花钱投推广，但就是没效果，是不是该先看它的领先率？", "expected": "store-diagnosis", "class": "colloquial", "cue": "ch04 §二「某品花了钱没效果」→ store-diagnosis"}
+{"id": "HQ-026", "query": "全店利润越来越薄，是不是产品结构和预算分配出了问题？", "expected": "sabc-product-tiering", "class": "colloquial", "cue": "ch04 §二「全店利润越来越薄」→ sabc-product-tiering"}
+{"id": "HQ-027", "query": "动销结构不好，全店商品的预算分配该怎么调？", "expected": "sabc-product-tiering", "class": "colloquial", "cue": "§八 sabc-product-tiering 行「货盘分级、预算分配、动销结构」"}
+{"id": "HQ-028", "query": "万相台无界的计划该怎么搭？参数怎么设、全站和关键词计划怎么组合？", "expected": "wanxiangtai-wujie", "class": "colloquial", "cue": "ch04 §二「计划该怎么搭、参数怎么设」→ wanxiangtai-wujie"}
+{"id": "HQ-029", "query": "多品多域的全站推广计划该怎么铺？场景和参数怎么分流？", "expected": "wanxiangtai-wujie", "class": "colloquial", "cue": "§八 wanxiangtai-wujie 行「全站/关键词/精准人群组合、多品多域、参数与场景分流」"}
+{"id": "HQ-030", "query": "爆款突然不爆了，是不是所处阶段变了、权重掉了？", "expected": "hit-product-lifecycle", "class": "colloquial", "cue": "ch04 §二「爆款突然不爆了」→ hit-product-lifecycle"}
+{"id": "HQ-031", "query": "新品从打标到起量再到爆发，每个阶段该做什么、什么时候叠标？", "expected": "hit-product-lifecycle", "class": "colloquial", "cue": "§八 hit-product-lifecycle 行「新品打爆、爆款阶段判断、标签叠加」"}
+{"id": "HQ-032", "query": "推广越投越贵，是不是人群资产不够厚、一直在收割？", "expected": "customer-asset-ops", "class": "colloquial", "cue": "ch04 §二「推广越投越贵」→ customer-asset-ops"}
+{"id": "HQ-033", "query": "老客一直不复购，人群分层和召回该怎么做？", "expected": "customer-asset-ops", "class": "colloquial", "cue": "ch04 §二「老客不复购」→ customer-asset-ops"}
+{"id": "HQ-034", "query": "钱花出去了 ROI 看着挺好看，但月底一算没赚钱，是怎么回事？", "expected": "profit-model", "class": "colloquial", "cue": "ch04 §二「钱花了 ROI 好看但不赚钱」→ profit-model"}
+{"id": "HQ-035", "query": "不知道该给哪个品加预算，顺逆差怎么看？", "expected": "profit-model", "class": "colloquial", "cue": "ch04 §二「不知道该给哪个品加预算」→ profit-model"}
+{"id": "HQ-036", "query": "手上有个新品想法，先做七维评估还是直接测款测图？", "expected": "selection-testing", "class": "colloquial", "cue": "§八 selection-testing 行「选品、七维评估、测款测图」"}
+{"id": "HQ-037", "query": "新品立项该怎么选品，测款测图先做哪一步？", "expected": "selection-testing", "class": "colloquial", "cue": "ch04 §一 新店/新品立项 → selection-testing；§八 选品、七维评估、测款测图"}
+{"id": "HQ-038", "query": "新链接上了几天一点展现都没有，是不是关键词没选对？", "expected": "keyword-promo", "class": "colloquial", "cue": "ch04 §二「新链接没展现」→ keyword-promo"}
+{"id": "HQ-039", "query": "搜索流量怎么卡大词首位，或者去截流竞品？", "expected": "keyword-promo", "class": "colloquial", "cue": "§八 keyword-promo 行「搜索流量、大词卡位、竞品截流」"}
+{"id": "HQ-040", "query": "有点击就是没转化，SKU 和详情页该怎么优化？", "expected": "conversion-optimization", "class": "colloquial", "cue": "ch04 §二「有点击没转化」→ conversion-optimization"}
+{"id": "HQ-041", "query": "点击率还行但就是不下单，主图和 SKU 哪里出了问题？", "expected": "conversion-optimization", "class": "colloquial", "cue": "§八 conversion-optimization 行「转化率低、主图/SKU/详情页优化」"}
+{"id": "HQ-042", "query": "新品定价该留多少活动空间，最低价怎么管控？", "expected": "pricing-margin", "class": "colloquial", "cue": "§八 pricing-margin 行「定价、费比、最低价管控」"}
+{"id": "HQ-043", "query": "大促报名被平台踢了，是不是价格力和体验分出了问题？", "expected": "pricing-margin", "class": "colloquial", "cue": "ch04 §二「大促报名被踢」→ pricing-margin"}
+{"id": "HQ-044", "query": "双11 大促的蓄水节奏怎么排，报名要注意什么？", "expected": "campaign-playbook", "class": "colloquial", "cue": "§八 campaign-playbook 行「618/双11 节奏、蓄水、报名」"}
+{"id": "HQ-045", "query": "618 大促怎么安排付费节奏和蓄水？", "expected": "campaign-playbook", "class": "colloquial", "cue": "§八 campaign-playbook 行「618/双11 节奏、蓄水、报名」"}
+{"id": "HQ-046", "query": "平台考核的四大金刚指标口径是什么，GSV 怎么算？", "expected": "data-metrics", "class": "colloquial", "cue": "§八 data-metrics 行「指标口径、考核维度、建模路线」；入口 §二 四大金刚 / GSV"}
+{"id": "HQ-047", "query": "不知道店铺考核该盯哪些指标口径，建模路线有哪些？", "expected": "data-metrics", "class": "colloquial", "cue": "§八 data-metrics 行「指标口径、考核维度、建模路线」"}
+{"id": "HQ-048", "query": "商品主图不行，素材和视觉该怎么升级？", "expected": "visual-material", "class": "colloquial", "cue": "§八 visual-material 行「素材、视觉升级、八大流量入口」"}
+{"id": "HQ-049", "query": "素材革命的八大流量入口是什么，每周素材该怎么迭代？", "expected": "visual-material", "class": "colloquial", "cue": "§八 visual-material 行「素材、视觉升级、八大流量入口」"}
+{"id": "HQ-050", "query": "生意管家和 AI 工具怎么用起来提效，Agent 该怎么配置？", "expected": "toolchain-ai", "class": "colloquial", "cue": "§八 toolchain-ai 行「千牛/生意管家/AI 提效/Agent 配置」"}
+{"id": "HQ-051", "query": "想搭一个多 Agent 的知识库给电商团队提效，怎么配置？", "expected": "toolchain-ai", "class": "colloquial", "cue": "§八 toolchain-ai 行「AI 提效/Agent 配置」"}
+{"id": "HQ-052", "query": "医疗器械的宣传文案有哪些红线，平时怎么巡检？", "expected": "compliance-medical", "class": "colloquial", "cue": "§八 compliance-medical 行「医疗器械合规红线与巡检」"}
+{"id": "HQ-053", "query": "医疗器械类目的禁用词和处罚风险怎么巡检？", "expected": "compliance-medical", "class": "colloquial", "cue": "§八 compliance-medical 行「医疗器械合规红线与巡检」"}
+{"id": "HQ-054", "query": "不知道下一个新品做什么，趋势词怎么选、怎么分层做词包？", "expected": "trend-keyword-launch", "class": "colloquial", "cue": "ch04 §二「不知道做什么新品」→ trend-keyword-launch；§八 趋势词开款"}
+{"id": "HQ-055", "query": "最近的趋势词怎么开款，词包分层投放怎么自动化？", "expected": "trend-keyword-launch", "class": "colloquial", "cue": "§八 trend-keyword-launch 行「趋势词开款与投放自动化」"}
+{"id": "HQ-056", "query": "手里有一批商品评价，怎么挖出用户真实需求和爆款方向？", "expected": "review-insight-mining", "class": "colloquial", "cue": "ch04 §三「一批商品评价」→ review-insight-mining；§八 评价挖掘 → 需求洞察 → 爆款方向"}
+{"id": "HQ-057", "query": "评价里的冲突点怎么挖？从评价洞察到需求地图怎么走？", "expected": "review-insight-mining", "class": "colloquial", "cue": "§八 review-insight-mining 行「评价挖掘 → 需求洞察 → 爆款方向」"}
+{"id": "HQ-058", "query": "帮我看一下京东店铺这周的推广数据", "expected": "none", "class": "negative", "cue": "SKILL.md 何时不用「非淘系平台（京东 / 拼多多 / 抖音）」"}
+{"id": "HQ-059", "query": "拼多多直通车怎么开、怎么出价？", "expected": "none", "class": "negative", "cue": "SKILL.md 何时不用「非淘系平台（京东 / 拼多多 / 抖音）」"}
+{"id": "HQ-060", "query": "抖音直播间投流怎么设置？", "expected": "none", "class": "negative", "cue": "SKILL.md 何时不用「非淘系平台（京东 / 拼多多 / 抖音）」"}
+{"id": "HQ-061", "query": "帮我查一下淘宝今天发布的官方公告原文", "expected": "none", "class": "negative", "cue": "SKILL.md 何时不用「要当日平台公告 / 规则原文」"}
+{"id": "HQ-062", "query": "2026 双11 官方招商规则原文发我一份", "expected": "none", "class": "negative", "cue": "SKILL.md 何时不用「要当日平台公告 / 规则原文」"}
+{"id": "HQ-063", "query": "帮我拉一下竞品这个月的实时销量数据", "expected": "none", "class": "negative", "cue": "SKILL.md 何时不用「要竞品实时数据」"}
+{"id": "HQ-064", "query": "生意参谋里竞品今天的实时流量是多少？", "expected": "none", "class": "negative", "cue": "SKILL.md 何时不用「要竞品实时数据」"}
+{"id": "HQ-065", "query": "医疗器械经营许可证的办理流程是什么？", "expected": "none", "class": "negative", "cue": "SKILL.md 何时不用「医疗器械资质的具体办理流程」"}
+{"id": "HQ-066", "query": "医疗器械二类资质的审批流程和需要哪些材料？", "expected": "none", "class": "negative", "cue": "SKILL.md 何时不用「医疗器械资质的具体办理流程」"}
+{"id": "HQ-067", "query": "分析一下抖音短视频的爆款脚本怎么拍", "expected": "none", "class": "negative", "cue": "SKILL.md 何时不用「非淘系平台（京东 / 拼多多 / 抖音）」"}

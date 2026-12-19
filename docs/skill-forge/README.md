@@ -12,6 +12,8 @@
 | [`spot-check.md`](spot-check.md) | 规则化 spot check 的**逐行判据**与结果，以及**坏数据对照**（证明检查器有牙） |
 | [`change.diff`](change.diff) | `SKILL.md` 的完整 diff（+113 / −27 行） |
 | [`benchmark.jsonl`](benchmark.jsonl) | Phase 2 bootstrap 生成的 15 行 benchmark（模板行，**不是**路由评测集） |
+| [`hero-queries.jsonl`](hero-queries.jsonl) | **2026-12-19 路由 hero-query 评测集**：67 条单行 JSON（19 direct + 38 colloquial + 10 negative），字段 `id / query / expected / class / cue` |
+| [`hero-query-eval-2026-12-19.md`](hero-query-eval-2026-12-19.md) | **2026-12-19 路由评测报告（确定性词面代理）**：正常集 67/67、direct 19/19、negative 10/10；坏夹具 A/B 均 exit 1；明确**不等于**宿主 LLM 路由实测 |
 
 ## 三条读这份留痕前要知道的事
 
