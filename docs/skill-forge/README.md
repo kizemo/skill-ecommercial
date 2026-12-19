@@ -14,6 +14,7 @@
 | [`benchmark.jsonl`](benchmark.jsonl) | Phase 2 bootstrap 生成的 15 行 benchmark（模板行，**不是**路由评测集） |
 | [`hero-queries.jsonl`](hero-queries.jsonl) | **2026-12-19 路由 hero-query 评测集**：67 条单行 JSON（19 direct + 38 colloquial + 10 negative），字段 `id / query / expected / class / cue` |
 | [`hero-query-eval-2026-12-19.md`](hero-query-eval-2026-12-19.md) | **2026-12-19 路由评测报告（确定性词面代理）**：正常集 67/67、direct 19/19、negative 10/10；坏夹具 A/B 均 exit 1；明确**不等于**宿主 LLM 路由实测 |
+| [`llm-rubric-2026-12-19.md`](llm-rubric-2026-12-19.md) | **2026-12-19 P11 LLM rubric 补跑报告**：MiniMax-M4 异构裁判 0.63（≥0.6 阈）、同源参照 DeepSeek-Flash 0.78、反向对照 0.0；异常对照抛 `RubricError`；凭据运行期读取不入仓库 |
 
 ## 三条读这份留痕前要知道的事
 
@@ -21,9 +22,10 @@
    （`.work/HANDOFF.md` §二第 5 条已明写「优先于 skill-forge 的 `triggers/tools/version` 布局」）。
    skill-forge 的每一条建议都在 [audit-report.md](audit-report.md) 第四节做了**逐条归因**：采纳、折中、还是不改，各有理由。
 
-2. **有一格裁判没跑成。** LLM rubric 因本机没有可用的裁判通道而 **skipped**（按 RULING-1，缺席 ≠ 失败）。
-   证据（401 原文）、以及为什么没有别的通道，都在 [audit-report.md](audit-report.md) 第一节。
-   **别把「三裁判通过」当成已验证**——实际是「两裁判通过 + 一裁判缺席」。
+2. **曾经没跑成的那一格已于 2026-12-19 补跑。** 2026-10-26 的 LLM rubric 因本机没有可用的裁判通道而 **skipped**（按 RULING-1，缺席 ≠ 失败），
+   证据（401 原文）与当时为什么没有别的通道，仍在 [audit-report.md](audit-report.md) 第一节保留。
+   2026-12-19 P11 已打通通道并补跑：异构裁判 **0.63**（单次贴线）、反向对照 **0.0**、异常对照抛错；
+   完整测试面与局限见 [llm-rubric-2026-12-19.md](llm-rubric-2026-12-19.md)。**仍不要把「三裁判通过」说成评审级稳定通过**。
 
 3. **spot check 是本轮自写的。** 自己写的裁判更容易和正文同源犯错，所以它给了**逐行判据**和**坏数据对照**，
    结论请以逐行判据为准，不要只看那个 15/15 的数字。
@@ -44,4 +46,5 @@ index 档 **214 → 100 token**（这一档每个会话都付）；正文补上�
 
 ## 复现
 
-见 [audit-report.md](audit-report.md) 第六节。检查器与坏数据脚本在 `.work/skill-forge-run/`（gitignored，不进仓库）。
+见 [audit-report.md](audit-report.md) 第六节；LLM rubric 复现见 [llm-rubric-2026-12-19.md](llm-rubric-2026-12-19.md) 第七节。
+检查器与坏数据脚本在 `.work/skill-forge-run/`（gitignored，不进仓库）。
