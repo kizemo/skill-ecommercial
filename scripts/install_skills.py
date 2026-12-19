@@ -14,8 +14,9 @@
            Linux   : ~/.claude/skills
 
   minimax  MiniMax Code
-           %MINIMAX_HOME%\\skills，默认 E:\\Users\\<user>\\.minimax\\.minimax\\skills
-           也可用环境变量 MINIMAX_SKILLS_DIR 直接指定
+           活跃数据目录下的 %MINIMAX_HOME%\\skills（默认 %USERPROFILE%\\.minimax\\skills），
+           同时兼容旧的双层路径 <user>\\.minimax\\.minimax\\skills；按数据根最近修改时间取活跃根
+           也可用环境变量 MINIMAX_HOME 指向数据目录，或 MINIMAX_SKILLS_DIR 直接指定技能目录
 
 用法：
   python scripts/install_skills.py --host claude --dry-run
@@ -102,10 +103,21 @@ def _claude_roots() -> list[Path]:
 
 
 def _minimax_roots() -> list[Path]:
-    found: list[Path] = []
+    """探测本机 MiniMax Code 的技能目录候选，活跃数据根排最前。
+
+    本机实测存在两种布局：
+      · 单层（activeDataDir 布局）：D:\\Users\\Duanyi\\.minimax\\skills   ← 运行中的宿主读这里
+      · 双层（旧布局/兼容）：      E:\\Users\\Duanyi\\.minimax\\.minimax\\skills
+    只认双层会把新版装到宿主根本不读的目录，所以两种都探测，按数据根最近修改时间排序。
+    """
+    explicit: list[Path] = []
     env = os.environ.get("MINIMAX_SKILLS_DIR")
     if env:
-        found.append(Path(env).expanduser())
+        explicit.append(Path(env).expanduser())
+    home_env = os.environ.get("MINIMAX_HOME")
+    if home_env:
+        explicit.append(Path(home_env).expanduser() / "skills")
+    found: list[Path] = []
     for drive in "CDEFG":
         base = Path(f"{drive}:/Users")
         if not base.is_dir():
@@ -113,19 +125,23 @@ def _minimax_roots() -> list[Path]:
         for user_dir in base.iterdir():
             if not user_dir.is_dir():
                 continue
-            c = user_dir / ".minimax" / ".minimax" / "skills"
-            if c.is_dir():
-                found.append(c)
-    home = Path.home() / ".minimax" / ".minimax" / "skills"
-    if home.is_dir():
-        found.append(home)
+            for c in (user_dir / ".minimax" / "skills",
+                      user_dir / ".minimax" / ".minimax" / "skills"):
+                if c.is_dir():
+                    found.append(c)
+    for c in (Path.home() / ".minimax" / "skills",
+              Path.home() / ".minimax" / ".minimax" / "skills"):
+        if c.is_dir():
+            found.append(c)
     uniq, seen = [], set()
-    for p in found:
+    for p in explicit + found:
         key = str(p).lower()
         if key not in seen:
             seen.add(key)
             uniq.append(p)
-    return _dedupe_by_realpath(uniq)
+    uniq = _dedupe_by_realpath(uniq)
+    uniq.sort(key=lambda p: (0 if p in explicit else 1, -_mtime(p.parent)))
+    return uniq
 
 
 # 宿主标识 -> (显示名, 候选目录列表)

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """安装验收：检查宿主技能目录里的本仓技能是否与仓库逐文件一致（单入口结构）。
 
-与 `install_skills.py` 共用同一套宿主目录探测逻辑 —— 装到哪就查哪，
-不会因为"机器上有两个配置根"而查错地方。
+与 `install_skills.py` 共用同一套宿主目录探测逻辑 —— 每个探测到的候选根都查一遍，
+不会因为"机器上有两个配置根"而漏查装错的那一份。
 
 用法：
   python scripts/verify_install.py             # 查所有探测到的宿主
@@ -158,20 +158,19 @@ def main() -> int:
     checked = 0
 
     for host in targets:
-        dest = pick_dir(host, None)
-        if not dest.is_dir():
-            continue
-        has_ours = (dest / ENTRY_NAME / "SKILL.md").is_file() or bool(legacy_residue(dest, mod_names))
-        if not has_ours:
-            print("=" * 78)
-            print(f"宿主    : {host}  →  {dest}")
-            print("=" * 78)
-            print("  [跳过] 该目录下没有本仓技能（可能是空壳目录）")
+        dests = [p for p in candidate_dirs(host) if p.is_dir()]
+        for dest in dests:
+            has_ours = (dest / ENTRY_NAME / "SKILL.md").is_file() or bool(legacy_residue(dest, mod_names))
+            if not has_ours:
+                print("=" * 78)
+                print(f"宿主    : {host}  →  {dest}")
+                print("=" * 78)
+                print("  [跳过] 该目录下没有本仓技能（可能是空壳目录）")
+                print()
+                continue
+            checked += 1
+            all_fails += check_host(host, dest, mod_names)
             print()
-            continue
-        checked += 1
-        all_fails += check_host(host, dest, mod_names)
-        print()
 
     if checked == 0:
         print("没有找到装过本仓技能的宿主目录 —— 先跑 install_skills.py 装一次。")

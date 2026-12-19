@@ -303,7 +303,7 @@ cp -r skill-ecommercial/skills/* ~/.claude/skills/
 | 宿主 | 个人级目录 | 项目级目录 |
 |---|---|---|
 | Claude Code / cc-haha | `~/.claude/skills/` | `.claude/skills/` |
-| MiniMax Code | `~/.minimax/.minimax/skills/` | — |
+| MiniMax Code | `~/.minimax/skills/`（活跃数据目录；旧版 `~/.minimax/.minimax/skills/` 也兼容） | — |
 | Codex | `~/.agents/skills/` | `.agents/skills/` |
 | OpenCode | `~/.agents/skills/` | `.agents/skills/` |
 | Copilot CLI | `~/.agents/skills/` | `.github/skills/` |
