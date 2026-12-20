@@ -16,6 +16,7 @@
 | [`hero-query-eval-2026-12-19.md`](hero-query-eval-2026-12-19.md) | **2026-12-19 路由评测报告（确定性词面代理）**：正常集 67/67、direct 19/19、negative 10/10；坏夹具 A/B 均 exit 1；明确**不等于**宿主 LLM 路由实测 |
 | [`llm-rubric-2026-12-19.md`](llm-rubric-2026-12-19.md) | **2026-12-19 P11 LLM rubric 补跑报告**：MiniMax-M4 异构裁判 0.63（≥0.6 阈）、同源参照 DeepSeek-Flash 0.78、反向对照 0.0；异常对照抛 `RubricError`；凭据运行期读取不入仓库 |
 | [`llm-rubric-variance-2026-12-20.md`](llm-rubric-variance-2026-12-20.md) | **2026-12-20 rubric 多次方差复跑**：同一组文件与 prompt，MiniMax-M4 n=5 得 0.62–0.66（mean 0.64 / stdev 0.02 / 5/5 ≥0.6）、同源参照 DeepSeek-Flash n=3 得 0.6–0.75、反向对照 0.0；异常对照仍抛 `RubricError`；仍是单模型单样本窄幅稳定 |
+| [`llm-rubric-multisample-2026-12-20.md`](llm-rubric-multisample-2026-12-20.md) | **2026-12-20 换裁判与多样本复跑**：新增裁判 MiniMax-M3 对当前入口 n=5 得 0.34–0.48（mean 0.424 / stdev 0.0537 / 0/5 ≥0.6），与 M4 的 0.62–0.66（5/5）相反；新增样本 B（合并前旧 L0 入口）在 M3 得 0.66（2/3）、M4 得 0.7733（3/3），两裁判都高于当前入口；反向对照均 0.0；**当前入口不能算 rubric 稳定通过** |
 
 ## 三条读这份留痕前要知道的事
 
@@ -27,7 +28,9 @@
    证据（401 原文）与当时为什么没有别的通道，仍在 [audit-report.md](audit-report.md) 第一节保留。
    2026-12-19 P11 已打通通道并补跑：异构裁判 **0.63**（单次贴线）、反向对照 **0.0**、异常对照抛错；
    完整测试面与局限见 [llm-rubric-2026-12-19.md](llm-rubric-2026-12-19.md)；后续 2026-12-20 重复 5 次方差见
-   [llm-rubric-variance-2026-12-20.md](llm-rubric-variance-2026-12-20.md)（0.62–0.66、stdev 0.02、5/5 过阈，仍只算小样本窄幅稳定）。**仍不要把「三裁判通过」说成评审级稳定通过**。
+   [llm-rubric-variance-2026-12-20.md](llm-rubric-variance-2026-12-20.md)（0.62–0.66、stdev 0.02、5/5 过阈，仍只算小样本窄幅稳定）；
+   换裁判与多样本复跑见 [llm-rubric-multisample-2026-12-20.md](llm-rubric-multisample-2026-12-20.md)：
+   MiniMax-M3 对当前入口 n=5 只得 0.34–0.48（0/5 过阈），与 M4 结论相反，**当前入口不能算 rubric 稳定通过**。**仍不要把「三裁判通过」说成评审级稳定通过**。
 
 3. **spot check 是本轮自写的。** 自己写的裁判更容易和正文同源犯错，所以它给了**逐行判据**和**坏数据对照**，
    结论请以逐行判据为准，不要只看那个 15/15 的数字。
@@ -49,5 +52,6 @@ index 档 **214 → 100 token**（这一档每个会话都付）；正文补上�
 ## 复现
 
 见 [audit-report.md](audit-report.md) 第六节；LLM rubric 复现见 [llm-rubric-2026-12-19.md](llm-rubric-2026-12-19.md) 第七节，
-多次方差复现见 [llm-rubric-variance-2026-12-20.md](llm-rubric-variance-2026-12-20.md) 第七节。
+多次方差复现见 [llm-rubric-variance-2026-12-20.md](llm-rubric-variance-2026-12-20.md) 第七节，
+换裁判与多样本复现见 [llm-rubric-multisample-2026-12-20.md](llm-rubric-multisample-2026-12-20.md) 第七节。
 检查器与坏数据脚本在 `.work/skill-forge-run/`（gitignored，不进仓库）。
