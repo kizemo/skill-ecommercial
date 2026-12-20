@@ -90,4 +90,6 @@ Get-Content .work\skill-forge-run\p12-rubric-judge-multisample-result.json
 
 ## 八、结论
 
-换用 MiniMax-M3 后，同一候选 A 的 rubric 分数从 M4 的 0.62–0.66（5/5 过阈）变为 **0.34–0.48（mean 0.424、stdev 0.0537、0/5 过阈）**；新增样本 B（合并前旧 L0 入口）在两个裁判下都高于候选 A（M4 mean 0.7733、M3 mean 0.66）。因此：**P11 复跑得到的「小样本窄幅稳定通过」只在 MiniMax-M4 一个裁判下成立，不能外推到其他裁判；当前入口在 LLM rubric 这一项上不能算稳定通过**。原先「换裁判是否仍 ≥0.6」的未验证项现已实测，结论是**换裁判后不过阈**。目录索引见 [README.md](README.md)。
+换用 MiniMax-M3 后，同一候选 A 的 rubric 分数从 M4 的 0.62–0.66（5/5 过阈）变为 **0.34–0.48（mean 0.424、stdev 0.0537、0/5 过阈）**；新增样本 B（合并前旧 L0 入口）在两个裁判下都高于候选 A（M4 mean 0.7733、M3 mean 0.66）。因此：**P11 复跑得到的「小样本窄幅稳定通过」只在 MiniMax-M4 一个裁判下成立，不能外推到其他裁判；当前入口在 LLM rubric 这一项上不能算稳定通过**。原先「换裁判是否仍 ≥0.6」的未验证项现已实测，结论是**换裁判后不过阈**。
+
+同日后续补测（更多候选文本 / 顺序互换 / 阈值敏感性 / 独立厂商裁判尝试）见 [llm-rubric-threshold-samples-2026-12-20.md](llm-rubric-threshold-samples-2026-12-20.md)：历史候选 `hist_931a737` 在两裁判下 3/3 过阈（阈值 0.70 仍全过），M3 顺序互换 0.4433 暴露位置敏感，独立厂商 qwen 通道因 Alibaba Token Plan 月度额度耗尽（HTTP 429）未跑成。目录索引见 [README.md](README.md)。
