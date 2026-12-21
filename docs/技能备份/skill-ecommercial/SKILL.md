@@ -9,8 +9,7 @@ description: "Use when 淘系（淘宝/天猫）运营遇到任何问题：不�
 
 **来源**：`taobao-operation` 知识库（GBRain source `taobao-operation`，2013 页）｜**版本**：2026.10｜**层级**：L0 总纲（唯一入口）
 
-本 skill 是整个电商运营技能库的**唯一对外入口**：宿主里只注册 `skill-ecommercial` 这一个技能，19 个专项已收进 `references/<模块名>/GUIDE.md` 作为内部模块，不再单独注册。入口不负责执行具体动作，只回答三件事：
-**① 我现在在哪一环？② 这一环该读哪个内部模块？③ 关键公式和阈值是多少？**
+本 skill 是电商运营技能库的**唯一对外入口**：19 个专项收在 `references/<模块名>/GUIDE.md`，不再单独注册。入口只回答：**① 我在哪一环？② 该读哪个模块？③ 关键公式和阈值是多少？**
 
 ---
 
@@ -18,8 +17,8 @@ description: "Use when 淘系（淘宝/天猫）运营遇到任何问题：不�
 
 | | 场景 | 去哪 |
 |---|---|---|
-| **用** | 任何淘系（淘宝/天猫）运营问题都先进入本入口：不知该用哪个模块、要全局公式与阈值、跨环节决策（新品立项 / 大促 / 放量）、要出推广红绿灯报表但不知道目标值怎么定 | 本文档 → [ch04 选路决策树](../../../skills/skill-ecommercial/chapters/ch04-选路决策树.md) → 按路由读 `references/<模块名>/GUIDE.md` |
-| **用** | 任务明确指向某个专项（如每日巡店、测款、定价、大促报名） | 仍从本入口进入，直接跳对应内部模块的 GUIDE（见第八节索引），不要跳去不存在的独立技能 |
+| **用** | 任何淘系（淘宝/天猫）运营问题，及跨环节决策（新品立项 / 大促 / 放量） | 本文档 → [ch04 选路决策树](../../../skills/skill-ecommercial/chapters/ch04-选路决策树.md) → 按路由读 `references/<模块名>/GUIDE.md` |
+| **用** | 任务明确指向某个专项（每日巡店 / 测款 / 定价 / 大促报名） | 仍从本入口进，按第八节索引直达对应 GUIDE；不要跳去不存在的独立技能 |
 | **不用** | 要当日平台公告 / 规则原文 | 平台后台 —— 本文档阈值是快照，会过时 |
 | **不用** | 要竞品实时数据 | 生意参谋 / 达摩盘自取 |
 | **不用** | 非淘系平台（京东 / 拼多多 / 抖音） | 本技能库只覆盖淘系方法论 |
@@ -29,14 +28,12 @@ description: "Use when 淘系（淘宝/天猫）运营遇到任何问题：不�
 
 ## 一、2026 运营环境：四个已经不可逆的变化
 
-任何诊断和方案都必须建立在这四条之上，否则会给出过时的建议。
+任何诊断和方案都必须建立在这四条之上（展开见 [ch01-运营环境与指标体系](../../../skills/skill-ecommercial/chapters/ch01-运营环境与指标体系.md)）：
 
-| 变化 | 事实 | 运营含义 |
-|---|---|---|
-| **流量格局倒挂** | 推荐+内容流量占比 **85%+**；30 元以上商品免费搜索流量 **< 5%** | "优化搜索"不再等于"优化标题"；搜索只剩高意图入口 |
-| **考核口径换锚** | 平台核心指标从"转化率→UV 价值→展现价值"改为 **GSV（总销售额-退款）** | 退款率直接吃流量，"刷单式增长"是负收益 |
-| **爆款角色降级** | 爆款 = **引流工具 + 层级工具**，不再直接盈利 | 利润要靠 A 级承接、靠私域复购，靠爆款硬扛利润必然亏损 |
-| **流量资产化** | 人群资产厚度决定免费流量分配；部分品类免费成交占 82%+ | 高 ROI 的根因常是"人群资产"而非"出价技巧" |
+- **流量格局倒挂**：推荐+内容流量 **85%+**，30 元以上商品免费搜索 **< 5%** →「优化搜索」不再等于「优化标题」
+- **考核口径换锚**：核心指标改为 **GSV（总销售额-退款）** → 退款率直接吃流量，「刷单式增长」是负收益
+- **爆款角色降级**：爆款 = **引流工具 + 层级工具**，不再直接盈利 → 利润靠 A 级承接 + 私域复购
+- **流量资产化**：人群资产厚度决定免费流量分配（部分品类免费成交 82%+）→ 高 ROI 根因常是人群资产
 
 > 推论：**先看资产，再看流量，最后看推广。** 顺序反了就会一直用付费掩盖资产问题。
 
@@ -44,12 +41,7 @@ description: "Use when 淘系（淘宝/天猫）运营遇到任何问题：不�
 
 ## 二、四大金刚（平台考核口径）
 
-| 指标 | 定义 | 权重 | 关键动作 |
-|---|---|---|---|
-| **GSV** | 总销售额 − 退款 | ★★★★★ | 提客单、降退款、提复购 |
-| **扣佣行为** | 参与平台佣金活动 | ★★★★★ | 首单礼金 / 秒杀 / 百亿补贴 |
-| **内容成交** | 短视频 + 直播渠道成交 | ★★★★☆ | 超级短视频 + 小红书种草 |
-| **动态体验分** | 物流 + 商品 + 服务 | ★★★★☆ | 顺丰、48h 发货、24h 售后 |
+**GSV**｜**扣佣行为**｜**内容成交**｜**动态体验分** —— 定义、权重与关键动作见 ch01 第三节与 [data-metrics](../../../skills/skill-ecommercial/references/data-metrics/GUIDE.md)。
 
 **新增高权重维度**：退款率（超行业均值 2 倍 → 直接限制流量）、复购率、互动率。
 
@@ -122,7 +114,7 @@ UV 价值         = 客单价 × 转化率；点击单价上限 = UV 价值 ÷ �
 - 间接成交 = 直接成交的 2 倍 → 该品投放完全无效
 - 第一次访问转化率 > 最后一次访问转化率 → 在跑拉新；反之在跑收割
 
-> **这套判据只负责"发现问题"。** 要把它变成"今天加多少钱、停哪个计划"，走组件编排：发现层 [daily-store-patrol](../../../skills/skill-ecommercial/references/daily-store-patrol/GUIDE.md) 出每日红绿灯 → 决策层 [domain-growth-ops](../../../skills/skill-ecommercial/references/domain-growth-ops/GUIDE.md) 用**目标 ROI / 目标费比**做绝对判定 → 执行层 [wanxiangtai-wujie](../../../skills/skill-ecommercial/references/wanxiangtai-wujie/GUIDE.md) 改计划。详见 [ch05-组件编排](../../../skills/skill-ecommercial/chapters/ch05-组件编排.md)。
+> **这套判据只负责"发现问题"。** 要变成"今天加多少钱、停哪个计划"，走组件编排：发现层 `daily-store-patrol` 出每日红绿灯 → 决策层 `domain-growth-ops` 用**目标 ROI / 目标费比**做绝对判定 → 执行层 `wanxiangtai-wujie` 改计划。详见 [ch05-组件编排](../../../skills/skill-ecommercial/chapters/ch05-组件编排.md)。
 
 ---
 
@@ -135,8 +127,6 @@ UV 价值         = 客单价 × 转化率；点击单价上限 = UV 价值 ÷ �
 | 3 **取阈** | 从公式表与判定表取阈值 | 公式 + 数值 + 出处 | ch02 / 对应模块 GUIDE 的判定表 |
 | 4 **选路** | 按症状或手上的素材分流 | 目标模块名 + GUIDE 路径 | [ch04 选路决策树](../../../skills/skill-ecommercial/chapters/ch04-选路决策树.md) |
 | 5 **执行** | 进目标模块执行并定复盘口径 | 动作 + 复盘方式 | [ch05 组件编排](../../../skills/skill-ecommercial/chapters/ch05-组件编排.md) |
-
-> 第 3 步最容易偷懒：**每个阈值都要能指到具体章节或数据库实测**，不能凭印象写数。
 
 ---
 
@@ -243,23 +233,15 @@ UV 价值         = 客单价 × 转化率；点击单价上限 = UV 价值 ÷ �
 
 按需读，别全读。
 
-| 文件 | 什么时候读 | 不读会怎样 |
-|---|---|---|
-| [ch01-运营环境与指标体系](../../../skills/skill-ecommercial/chapters/ch01-运营环境与指标体系.md) | 要展开流量结构、人群与预算的关系 | 只拿到结论，不知道成因 |
-| [ch02-核心公式手册](../../../skills/skill-ecommercial/chapters/ch02-核心公式手册.md) | 要公式全文（含医疗器械专项） | 只有常用式，缺细则 |
-| [ch03-爆款生命周期与叠标](../../../skills/skill-ecommercial/chapters/ch03-爆款生命周期与叠标.md) | 判断链接处在哪个爆款阶段、要不要叠标 | 阶段判断靠猜 |
-| [ch04-选路决策树](../../../skills/skill-ecommercial/chapters/ch04-选路决策树.md) | 手上有症状或素材，不知道去哪 | 路由靠试错 |
-| [ch05-组件编排](../../../skills/skill-ecommercial/chapters/ch05-组件编排.md) | 要串发现→决策→执行，或要出推广红绿灯报表 | 两套红绿灯口径混用 |
-| `references/<模块名>/GUIDE.md` | 路由表指向某个模块后，先读该模块 GUIDE | 直接翻章节会漏掉模块级前提、红线与验收 |
-| [cheatsheet.md](../../../skills/skill-ecommercial/cheatsheet.md) | 要阈值速查、决策树、五大陷阱 | 现场查数慢 |
-| [patterns.md](../../../skills/skill-ecommercial/patterns.md) | 要一套可复用套路（领先率体检、归因切换…） | 每次从零想 |
-| [glossary.md](../../../skills/skill-ecommercial/glossary.md) | 术语口径不确定 | 概念串味 |
+- 章节：[ch01-运营环境与指标体系](../../../skills/skill-ecommercial/chapters/ch01-运营环境与指标体系.md)（流量结构 / 人群与预算）｜[ch02-核心公式手册](../../../skills/skill-ecommercial/chapters/ch02-核心公式手册.md)（公式全文）｜[ch03-爆款生命周期与叠标](../../../skills/skill-ecommercial/chapters/ch03-爆款生命周期与叠标.md)（判阶段 / 叠标）｜[ch04-选路决策树](../../../skills/skill-ecommercial/chapters/ch04-选路决策树.md)（有症状不知去哪）｜[ch05-组件编排](../../../skills/skill-ecommercial/chapters/ch05-组件编排.md)（串发现→决策→执行）
+- 模块：路由指向某模块后先读 `references/<模块名>/GUIDE.md`（跳读章节会漏模块级前提、红线与验收）
+- 三件套：[cheatsheet.md](../../../skills/skill-ecommercial/cheatsheet.md)（阈值速查 / 决策树 / 陷阱）｜[patterns.md](../../../skills/skill-ecommercial/patterns.md)（可复用套路）｜[glossary.md](../../../skills/skill-ecommercial/glossary.md)（术语口径）
 
 ---
 
 ## 边界（Scope & Limits）
 
 - 本 skill 覆盖淘系（淘宝 / 天猫）运营。京东 / 拼多多 / 抖音的对应方法在知识库中另有笔记，**未 skill 化**。
-- 本 skill 是唯一注册给宿主的技能；`references/` 下的 19 个模块是内部组成部分，靠本入口路由进入，不是独立技能。
+- 本 skill 是唯一注册给宿主的技能；`references/` 下的 19 个模块靠本入口路由进入，不是独立技能。
 - 所有阈值来自知识库原文快照（2026 上半年口径）。平台规则会变，**引用具体数字前先核对当期平台公告**。
 - 医疗器械相关内容仅适用于医疗器械类目，其他类目不适用 [compliance-medical](../../../skills/skill-ecommercial/references/compliance-medical/GUIDE.md) 的禁用词表。

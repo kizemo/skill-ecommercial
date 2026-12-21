@@ -20,6 +20,7 @@
 | [`llm-rubric-threshold-samples-2026-12-20.md`](llm-rubric-threshold-samples-2026-12-20.md) | **2026-12-20 更多候选文本 / 顺序互换 / 阈值敏感性 + 独立厂商裁判尝试**：Alibaba Token Plan `qwen4-max` / `qwen3.7-max` 探测均 HTTP 429 月度额度耗尽（12-26 16:00 UTC 重置），独立厂商裁判未跑成；历史候选 `hist_931a737`（15260 B）在 M3/M4 下均 3/3 过阈（mean 0.7933 / 0.8167，阈值 0.70 仍全过）；`hist_4e56bbb` 不稳定（M3 0.42–0.97）；M3 顺序互换得 0.4433（与正向 0.424 都 <0.5，暴露位置敏感）；M3.1-Flash 3 次中 2 次无文本块报错；阈值 0.40–0.70 敏感性表显示 M4/M3 对当前入口在 0.50–0.60 仍相反 |
 | [`llm-rubric-swap-temperature-2026-12-21.md`](llm-rubric-swap-temperature-2026-12-21.md) | **2026-12-21 M4 顺序互换与温度 / 随机参数扫描**：MiniMax-M4 顺序互换 default n=5 得 0.22–0.32（mean 0.266、0/5 ≥0.6）、T=0.0 n=3 得 0.28（mean 0.28），与正向 mean 0.6233 方向一致（未复现 M3 的双向低分矛盾）；M4 / M3 对当前入口温度扫描（default / 0.0 / 0.5 / 1.0 各 n=3）均值极差 0.0634 / 0.1233，端点接受 `temperature` 字段但 T=0.0 输出仍离散、跨温度无单调响应；12-21 MiniMax-M3 default n=3 得 0.6333（3/3 ≥0.6），与 12-20 的 0.424（0/5）相反，跨日漂移原因未查明；异常对照仍抛 `RubricError` |
 | [`llm-rubric-m3-swap-drift-2026-12-21.md`](llm-rubric-m3-swap-drift-2026-12-21.md) | **2026-12-21 晚 同日 M3 顺序互换与跨日漂移追查**：同日 M3 `primary_A` default 扩到 n=9 得 0.32–0.88（mean 0.5622、stdev 0.1881、5/9 ≥0.6），早先 n=3 的 3/3 过阈未稳定复现；同日顺序互换 default 0.504（1/5）vs 正向 0.5622（Δ −0.0582）、T=0.0 0.5133 vs 0.6267（Δ −0.1134），未复现 12-20 双向低分；冷启动 0.42 在区间内、M4 前后（0.57 / 0.5967）无差异、M4 锚点 0.6467（2/3）跨日一致；M3 20 次元数据全部 `end_turn` / 纯文本 / output 4 tok，凭据文件在 12-20 与 12-21 间更新过（p16 generation=764）但影响未验证；跨日漂移根因仍未查明 |
+| [`audit-report-2026-12-21-post-entry-check.md`](audit-report-2026-12-21-post-entry-check.md) | **2026-12-21 晚 单入口重构后复查与入口瘦身**：skill-forge 六阶段实跑（phase 3 gbrain-skillopt exit=1 无候选；phase 4 det=True accept=True）；人工瘦身 3 轮入口 SKILL.md 17970→16524 B / 265→247 行 / load 5430→4977 tok（≤5000）；三裁判：det 通过、rubric 本轮未重跑、spot check 14/15（仅 index 221 vs 旧 20 本 214 未过）；门禁全绿（linkcheck 221/1609、route_eval 67/67、validate 0/0、selfcheck 0、fffd 0、安装验收 4 根） |
 
 ## 三条读这份留痕前要知道的事
 
@@ -48,6 +49,8 @@ index 档 **214 → 100 token**（这一档每个会话都付）；正文补上�
 输出格式、验收清单、读文件条件六块，load 档 4723 token（预算 ~5000），仓库硬门禁口径 3180 token（上限 4000）。
 
 **没有增删任何一个阈值数字**，没有动 `chapters/`、三件套和其他 19 本技能。
+
+2026-12-21 晚复查再瘦身：入口 `SKILL.md` 17970 → 16524 B（265 → 247 行），skill-forge load 5430 → 4977 tok（达标 ≤5000），未动任何公式、阈值数字与 description，详见 [audit-report-2026-12-21-post-entry-check.md](audit-report-2026-12-21-post-entry-check.md)。
 
 ## 为什么留在这个目录
 
