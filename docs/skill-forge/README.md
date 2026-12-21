@@ -19,6 +19,7 @@
 | [`llm-rubric-multisample-2026-12-20.md`](llm-rubric-multisample-2026-12-20.md) | **2026-12-20 换裁判与多样本复跑**：新增裁判 MiniMax-M3 对当前入口 n=5 得 0.34–0.48（mean 0.424 / stdev 0.0537 / 0/5 ≥0.6），与 M4 的 0.62–0.66（5/5）相反；新增样本 B（合并前旧 L0 入口）在 M3 得 0.66（2/3）、M4 得 0.7733（3/3），两裁判都高于当前入口；反向对照均 0.0；**当前入口不能算 rubric 稳定通过** |
 | [`llm-rubric-threshold-samples-2026-12-20.md`](llm-rubric-threshold-samples-2026-12-20.md) | **2026-12-20 更多候选文本 / 顺序互换 / 阈值敏感性 + 独立厂商裁判尝试**：Alibaba Token Plan `qwen4-max` / `qwen3.7-max` 探测均 HTTP 429 月度额度耗尽（12-26 16:00 UTC 重置），独立厂商裁判未跑成；历史候选 `hist_931a737`（15260 B）在 M3/M4 下均 3/3 过阈（mean 0.7933 / 0.8167，阈值 0.70 仍全过）；`hist_4e56bbb` 不稳定（M3 0.42–0.97）；M3 顺序互换得 0.4433（与正向 0.424 都 <0.5，暴露位置敏感）；M3.1-Flash 3 次中 2 次无文本块报错；阈值 0.40–0.70 敏感性表显示 M4/M3 对当前入口在 0.50–0.60 仍相反 |
 | [`llm-rubric-swap-temperature-2026-12-21.md`](llm-rubric-swap-temperature-2026-12-21.md) | **2026-12-21 M4 顺序互换与温度 / 随机参数扫描**：MiniMax-M4 顺序互换 default n=5 得 0.22–0.32（mean 0.266、0/5 ≥0.6）、T=0.0 n=3 得 0.28（mean 0.28），与正向 mean 0.6233 方向一致（未复现 M3 的双向低分矛盾）；M4 / M3 对当前入口温度扫描（default / 0.0 / 0.5 / 1.0 各 n=3）均值极差 0.0634 / 0.1233，端点接受 `temperature` 字段但 T=0.0 输出仍离散、跨温度无单调响应；12-21 MiniMax-M3 default n=3 得 0.6333（3/3 ≥0.6），与 12-20 的 0.424（0/5）相反，跨日漂移原因未查明；异常对照仍抛 `RubricError` |
+| [`llm-rubric-m3-swap-drift-2026-12-21.md`](llm-rubric-m3-swap-drift-2026-12-21.md) | **2026-12-21 晚 同日 M3 顺序互换与跨日漂移追查**：同日 M3 `primary_A` default 扩到 n=9 得 0.32–0.88（mean 0.5622、stdev 0.1881、5/9 ≥0.6），早先 n=3 的 3/3 过阈未稳定复现；同日顺序互换 default 0.504（1/5）vs 正向 0.5622（Δ −0.0582）、T=0.0 0.5133 vs 0.6267（Δ −0.1134），未复现 12-20 双向低分；冷启动 0.42 在区间内、M4 前后（0.57 / 0.5967）无差异、M4 锚点 0.6467（2/3）跨日一致；M3 20 次元数据全部 `end_turn` / 纯文本 / output 4 tok，凭据文件在 12-20 与 12-21 间更新过（p16 generation=764）但影响未验证；跨日漂移根因仍未查明 |
 
 ## 三条读这份留痕前要知道的事
 
@@ -35,6 +36,7 @@
    MiniMax-M3 对当前入口 n=5 只得 0.34–0.48（0/5 过阈），与 M4 结论相反，**当前入口不能算 rubric 稳定通过**。
    同日后续 [llm-rubric-threshold-samples-2026-12-20.md](llm-rubric-threshold-samples-2026-12-20.md) 补了更多历史候选文本（`hist_931a737` 两裁判 3/3 过阈）、顺序互换（0.4433 暴露位置敏感）与阈值敏感性，独立厂商 qwen 通道因 Alibaba Token Plan 月度额度耗尽（HTTP 429）未跑成；**仍不要把「三裁判通过」说成评审级稳定通过**。
    2026-12-21 补 M4 顺序互换与温度扫描见 [llm-rubric-swap-temperature-2026-12-21.md](llm-rubric-swap-temperature-2026-12-21.md)：M4 互换 mean 0.266 与正向 0.6233 方向一致；`temperature` 字段被接受但 T=0.0 输出仍离散；同日 MiniMax-M3 对同一 prompt 得 0.6333（3/3 过阈），与 12-20 的 0.424（0/5）相反，跨日漂移原因未查明。
+   2026-12-21 晚补同日 M3 顺序互换与跨日漂移追查见 [llm-rubric-m3-swap-drift-2026-12-21.md](llm-rubric-m3-swap-drift-2026-12-21.md)：同日 M3 正向 n=9 得 0.5622（5/9 ≥0.6、stdev 0.1881），未复现早先 n=3 的 3/3；互换 default 0.504、T=0.0 0.5133；M4 锚点 0.6467 与前两日一致，漂移仍只在 M3 侧且根因未查明。
 
 3. **spot check 是本轮自写的。** 自己写的裁判更容易和正文同源犯错，所以它给了**逐行判据**和**坏数据对照**，
    结论请以逐行判据为准，不要只看那个 15/15 的数字。
@@ -59,5 +61,6 @@ index 档 **214 → 100 token**（这一档每个会话都付）；正文补上�
 多次方差复现见 [llm-rubric-variance-2026-12-20.md](llm-rubric-variance-2026-12-20.md) 第七节，
 换裁判与多样本复现见 [llm-rubric-multisample-2026-12-20.md](llm-rubric-multisample-2026-12-20.md) 第七节，
 更多候选文本 / 顺序互换 / 阈值敏感性复现见 [llm-rubric-threshold-samples-2026-12-20.md](llm-rubric-threshold-samples-2026-12-20.md) 第七节，
-顺序互换（M4）与温度扫描复现见 [llm-rubric-swap-temperature-2026-12-21.md](llm-rubric-swap-temperature-2026-12-21.md) 第七节。
+顺序互换（M4）与温度扫描复现见 [llm-rubric-swap-temperature-2026-12-21.md](llm-rubric-swap-temperature-2026-12-21.md) 第七节，
+同日 M3 顺序互换与跨日漂移追查复现见 [llm-rubric-m3-swap-drift-2026-12-21.md](llm-rubric-m3-swap-drift-2026-12-21.md) 第七节。
 检查器与坏数据脚本在 `.work/skill-forge-run/`（gitignored，不进仓库）。

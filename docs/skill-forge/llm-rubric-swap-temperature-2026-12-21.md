@@ -1,5 +1,7 @@
 # LLM rubric 顺序互换（M4）与温度 / 随机参数扫描 2026-12-21（P11 后续）
 
+> **后续更新（2026-12-21 晚）**：同日的 M3 顺序互换与跨日漂移追查见 [llm-rubric-m3-swap-drift-2026-12-21.md](llm-rubric-m3-swap-drift-2026-12-21.md)。
+>
 > 延续 [llm-rubric-threshold-samples-2026-12-20.md](llm-rubric-threshold-samples-2026-12-20.md)：
 > 上一轮只对 MiniMax-M3 做了顺序互换、没有温度 / 随机参数记录；本轮补 **MiniMax-M4 的顺序互换对照** 与
 > **MiniMax-M4 / MiniMax-M3 对当前入口的温度扫描（default / 0.0 / 0.5 / 1.0）**，并做异常对照。
