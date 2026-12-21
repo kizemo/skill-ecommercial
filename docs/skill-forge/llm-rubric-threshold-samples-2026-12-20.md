@@ -2,6 +2,7 @@
 
 > 延续 [llm-rubric-multisample-2026-12-20.md](llm-rubric-multisample-2026-12-20.md)：本轮补「更多候选文本」「顺序互换」「阈值敏感性」三项，并尝试接入独立厂商裁判（被额度闸门挡住，已如实记录）。
 > **不改 `SKILL.md`、不改 rubric 模板、不调阈值（≥ 0.6）**；模板、运行期评测通道、被测文件与 P11 / P11-variance / P12 完全一致。
+> **后续更新（2026-12-21）**：已补 MiniMax-M4 顺序互换与 M4 / M3 温度扫描，见 [llm-rubric-swap-temperature-2026-12-21.md](llm-rubric-swap-temperature-2026-12-21.md)（M4 互换 default mean 0.266、T=0.0 mean 0.28，与正向 0.6233 方向一致；`temperature` 字段被接受但 T=0.0 输出仍离散；12-21 MiniMax-M3 default 对同一 `primary_A` 得 mean 0.6333、3/3 ≥0.6，与本文 12-20 的 0.424、0/5 相反，跨日漂移原因未查明）。
 
 ## 一、目标与边界
 
@@ -95,7 +96,7 @@
 
 - **独立厂商裁判仍未测**：Alibaba Token Plan 的 `qwen4-max` / `qwen3.7-max` 月度额度耗尽（HTTP 429，2026-12-26 16:00 UTC 重置）；未使用其他 provider 的独立密钥。脚本 `p13_rubric_independent_judge.py` 已备好，额度恢复后可原样重跑。
 - **样本仍小**：新候选每个模型 n=3，M3.1-Flash 有效 n=1；无温度 / 随机参数记录。
-- **顺序互换只测了 M3**：未对 M4 做互换对照；互换后低分的具体成因（位置、标签、长度）未分离。
+- **顺序互换只测了 M3（2026-12-20 时点）**：未对 M4 做互换对照；互换后低分的具体成因（位置、标签、长度）未分离。**2026-12-21 已补 M4 互换**（default n=5 mean 0.266、T=0.0 n=3 mean 0.28，与正向 mean 0.6233 方向一致）与 M4 / M3 温度扫描，见 [llm-rubric-swap-temperature-2026-12-21.md](llm-rubric-swap-temperature-2026-12-21.md)；同日 MiniMax-M3 对同一 `primary_A` default n=3 得 0.6333（3/3 ≥0.6），与本文 12-20 的 0.424（0/5）相反，跨日漂移原因未查明（该文 §4.5）。
 - **`hist_931a737` 是 20 技能布局时代的 L0 入口**：其正文里的链接指向旧 `skills/<模块>/` 布局（历史版本，不代表当前仓库可用）；rubric 只看文本、不校验链接。本结果只说明该文本在该 rubric 下得分更高，**不构成回退或改写 `SKILL.md` 的建议**。
 - **M3.1-Flash 失败原因未查**：`judge returned no text block` 推测与思考型回复只在 reasoning 块或截断有关，未验证。
 - **只比较入口文本**：不验证宿主真实路由、不验证 19 个模块正文；路由评测另见 [hero-query-eval-2026-12-19.md](hero-query-eval-2026-12-19.md)。
@@ -118,4 +119,4 @@ python .work\skill-forge-run\p13_rubric_independent_judge.py probe
 2. **更多候选文本**：`hist_931a737`（15260 B，2026-10-26 L0 重写版）在 M3 / M4 下均 3/3 过阈（mean 0.7933 / 0.8167，阈值 0.70 仍全过）；`hist_4e56bbb` 不稳定（M3 0.42–0.97 离散）。当前入口 A 不是四份文本里的最优，且只在 M4 下过阈。
 3. **顺序互换**：M3 正向 0.424 与互换 0.4433 都低于 0.5，暴露位置/标签敏感，不能把 M3 的低分直接解读成「A 正文确实更差」；但同样不能把 M4 的 0.62–0.66 当作稳定通过依据。
 4. **独立厂商裁判**：本轮因 Alibaba Token Plan 月度额度耗尽（HTTP 429）未跑成；这是外部额度闸门，不是通道不存在，2026-12-26 16:00 UTC 后可重试。
-5. 综合：**当前入口在 LLM rubric 一项上仍不能算稳定通过**，且 rubric 结果对裁判型号、候选文本与顺序都高度敏感；任何单次或单模型分数都不应作为发布背书。目录索引见 [README.md](README.md)。
+5. 综合：**当前入口在 LLM rubric 一项上仍不能算稳定通过**，且 rubric 结果对裁判型号、候选文本与顺序都高度敏感；任何单次或单模型分数都不应作为发布背书。目录索引见 [README.md](README.md)。2026-12-21 已补 M4 顺序互换与温度扫描，见 [llm-rubric-swap-temperature-2026-12-21.md](llm-rubric-swap-temperature-2026-12-21.md)：该综合口径不变，并新增「同日 MiniMax-M3 默认配置 3/3 过阈，与本文 12-20 相反，原因未查明」的记录。
